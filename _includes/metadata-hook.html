@@ -1,0 +1,71 @@
+{%- assign current_lang = page.lang | default: site.lang | default: 'en' -%}
+{%- if current_lang == 'zh-CN' -%}
+  {%- assign zh_href = page.url -%}
+  {%- assign en_href = page.alt_url -%}
+{%- else -%}
+  {%- assign en_href = page.url -%}
+  {%- assign zh_href = page.alt_url -%}
+{%- endif -%}
+
+{%- if en_href and zh_href -%}
+<link rel="alternate" hreflang="en" href="{{ en_href | absolute_url }}">
+<link rel="alternate" hreflang="zh-CN" href="{{ zh_href | absolute_url }}">
+<link rel="alternate" hreflang="x-default" href="{{ en_href | absolute_url }}">
+{%- endif -%}
+
+<style>
+  .lang-switch-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    border: 1px solid var(--btn-border-color);
+    font-size: 0.8rem;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  .lang-switch-pill a {
+    color: var(--text-muted-color);
+    text-decoration: none;
+    padding: 0 0.2rem;
+    border-bottom: none !important;
+  }
+
+  .lang-switch-pill a:hover {
+    color: var(--link-color);
+  }
+
+  .lang-switch-pill .lang-active {
+    color: var(--heading-color);
+    font-weight: 600;
+    padding: 0 0.2rem;
+  }
+
+  .lang-switch-pill .lang-sep {
+    color: var(--text-muted-color);
+    opacity: 0.5;
+  }
+
+  #sidebar .sidebar-bottom .lang-toggle-btn {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    width: auto !important;
+    padding: 0 0.45rem !important;
+  }
+
+  .topbar-lang-switch {
+    margin-left: 0.6rem;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 849px) {
+    .topbar-lang-switch {
+      margin-left: 0.25rem;
+      margin-right: 0.25rem;
+      font-size: 0.75rem;
+    }
+  }
+</style>

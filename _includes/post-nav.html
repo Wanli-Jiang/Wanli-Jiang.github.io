@@ -1,0 +1,42 @@
+<!-- Navigation buttons at the bottom of the post. -->
+
+{%- if include.lang == 'zh-CN' -%}
+  {%- assign prev_post = page.lang_previous -%}
+  {%- assign next_post = page.lang_next -%}
+{%- else -%}
+  {%- assign prev_post = page.previous -%}
+  {%- assign next_post = page.next -%}
+{%- endif -%}
+
+<nav class="post-navigation d-flex justify-content-between" aria-label="Post Navigation">
+  {% assign previous = site.data.locales[include.lang].post.button.previous %}
+  {% assign next = site.data.locales[include.lang].post.button.next %}
+
+  {% if prev_post.url %}
+    <a
+      href="{{ site.baseurl }}{{ prev_post.url }}"
+      class="btn btn-outline-primary"
+      aria-label="{{ previous }}"
+    >
+      <p>{{ prev_post.title }}</p>
+    </a>
+  {% else %}
+    <div class="btn btn-outline-primary disabled" aria-label="{{ previous }}">
+      <p>-</p>
+    </div>
+  {% endif %}
+
+  {% if next_post.url %}
+    <a
+      href="{{ site.baseurl }}{{ next_post.url }}"
+      class="btn btn-outline-primary"
+      aria-label="{{ next }}"
+    >
+      <p>{{ next_post.title }}</p>
+    </a>
+  {% else %}
+    <div class="btn btn-outline-primary disabled" aria-label="{{ next }}">
+      <p>-</p>
+    </div>
+  {% endif %}
+</nav>

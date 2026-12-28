@@ -1,0 +1,36 @@
+<!-- Display combined GoatCounter pageviews across EN and ZH versions -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const pv = document.getElementById('pageviews');
+    if (pv === null) return;
+
+    const base = 'https://{{ site.analytics.goatcounter.id }}.goatcounter.com/counter/';
+    const curUri = location.pathname.replace(/\/$/, '');
+    const altRaw = '{{ page.alt_url | default: "" | relative_url }}';
+    const altUri = altRaw ? altRaw.replace(/\/$/, '') : '';
+    const isZh = '{{ page.lang }}' === 'zh-CN';
+
+    const fetchCount = (uri) => {
+      if (!uri) return Promise.resolve(0);
+      return fetch(`${base}${encodeURIComponent(uri)}.json`)
+        .then((res) => (res.ok ? res.json() : { count: '0' }))
+        .then((data) => parseInt(String(data.count || '0').replace(/\D/g, ''), 10) || 0)
+        .catch(() => 0);
+    };
+
+    const uris = altUri && altUri !== curUri ? [curUri, altUri] : [curUri];
+    Promise.all(uris.map(fetchCount))
+      .then((counts) => {
+        const total = counts.reduce((acc, n) => acc + n, 0);
+        pv.innerText = new Intl.NumberFormat().format(total > 0 ? total : 1);
+        if (counts.length === 2) {
+          const enCount = isZh ? counts[1] : counts[0];
+          const zhCount = isZh ? counts[0] : counts[1];
+          pv.title = `EN: ${enCount} · 中文: ${zhCount}`;
+        }
+      })
+      .catch(() => {
+        pv.innerText = '1';
+      });
+  });
+</script>

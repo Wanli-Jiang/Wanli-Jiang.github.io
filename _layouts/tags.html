@@ -1,0 +1,33 @@
+---
+layout: page
+# All the Tags of posts.
+---
+
+{% include lang.html %}
+
+{%- if lang == 'zh-CN' -%}
+  {%- assign lang_prefix = '/zh' -%}
+  {%- assign tag_map = site.data.zh_tags -%}
+{%- else -%}
+  {%- assign lang_prefix = '' -%}
+  {%- assign tag_map = site.tags -%}
+{%- endif -%}
+
+<div id="tags" class="d-flex flex-wrap mx-xl-2">
+  {% assign tags = '' | split: '' %}
+  {% for t in tag_map %}
+    {% assign tags = tags | push: t[0] %}
+  {% endfor %}
+
+  {% assign sorted_tags = tags | sort_natural %}
+
+  {% for t in sorted_tags %}
+    <div>
+      {% capture _tag_url %}{{ lang_prefix }}/tags/{{ t | slugify | url_encode }}/{% endcapture %}
+      <a class="tag" href="{{ _tag_url | relative_url }}">
+        {{ t -}}
+        <span class="text-muted">{{ tag_map[t].size }}</span>
+      </a>
+    </div>
+  {% endfor %}
+</div>

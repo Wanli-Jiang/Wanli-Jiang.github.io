@@ -1,208 +1,208 @@
 ---
-title: "廉价生成之后：AI Agent 与再生式软件工程"
+title: "After Cheap Generation: AI Agents and Regenerative Software Engineering"
 date: 2026-08-18
 categories: [AI Agent, methodology]
-tags: [AI Agent, 软件工程, 复杂系统, 可靠性工程, 人机协作, 组织学习, 系统设计]
-description: 当代码、实验和方案的生成成本快速下降，工程的稀缺资源会转向反馈、验证、责任与长期判断力。本文提出“再生式软件工程”：一次自动化不仅要完成任务，还应积累验证资本、人类能力资本与架构选择权，让下一次变化更容易理解、验证、恢复和重新选择。
+tags: [AI Agent, software engineering, complex systems, reliability engineering, human-AI collaboration, organizational learning, systems design]
+description: "As the cost of generating code, experiments, and proposals drops rapidly, the scarce resources in engineering shift to feedback, verification, accountability, and long-term judgment. This post proposes regenerative software engineering: an automated run should not only finish a task, but also build verification capital, human capability capital, and architectural optionality so the next change is easier to understand, verify, recover, and re-choose."
 math: true
 ---
 
-## 引言：我们正在优化错误的生产函数
+## Introduction: We Are Optimizing the Wrong Production Function
 
-关于 AI Agent 与软件工程，最常见的问题是：
+The most common question about AI agents and software engineering is:
 
-> Agent 能把程序员的效率提高多少？
+> How much can agents improve programmer productivity?
 
-这个问题并非完全错误，但它把软件工程误写成了一条以“代码”为主要产出的流水线：输入需求，消耗工程师时间，输出实现；只要降低实现成本，生产率就会自然提高。
+That question is not completely wrong, but it misrepresents software engineering as an assembly line whose main output is code: feed in requirements, spend engineer hours, output an implementation; lower the cost of implementation, and productivity rises automatically.
 
-真实的软件与复杂系统不是这样工作的。
+Real software and complex systems do not work that way.
 
-代码只是一次状态变化的载体。工程真正要交付的是：
+Code is only the carrier of a state change. What engineering actually has to deliver is:
 
-- 一个被正确理解的问题；
-- 一个满足显式与隐式约束的系统变化；
-- 一组足以支持决策的证据；
-- 一个可以被运维、演化和追责的长期结果；
-- 以及在失败发生时仍然能够恢复和学习的组织能力。
+- a problem that has been properly understood;
+- a system change that satisfies both explicit and implicit constraints;
+- a body of evidence strong enough to support a decision;
+- a long-term outcome that can be operated, evolved, and owned;
+- and the organizational capacity to recover and learn when failures happen.
 
-在这个生产函数里，编码从来都不是唯一成本。随着 Agent 让搜索、生成、修改和实验越来越便宜，系统的稀缺资源会迅速迁移到别处：
+In this production function, writing code was never the only cost. As agents make searching, generating, editing, and experimenting much cheaper, the scarce resources in the system move rapidly elsewhere:
 
-- 谁来定义什么值得做；
-- 谁来判断证据是否真的回答了问题；
-- 谁来处理跨模块、跨团队和跨时间的外部性；
-- 谁来发现测试没有表达的需求；
-- 谁来承担不可逆动作的后果；
-- 谁来保证组织在长期自动化之后仍然理解自己的系统。
+- who decides what is worth doing;
+- who judges whether the evidence actually answers the question;
+- who handles externalities across modules, teams, and time;
+- who catches requirements that the tests never expressed;
+- who bears the consequences of irreversible actions;
+- who ensures the organization still understands its own system after prolonged automation.
 
-所以，Agent 时代更重要的问题不是“代码还能便宜多少”，而是：
+So the more important question in the agent era is not "how much cheaper can code get?" It is:
 
-> **当行动能力变得廉价且可复制时，软件组织能否同步扩大反馈、验证、恢复、判断与责任能力？**
+> **When the capacity to act becomes cheap and replicable, can software organizations expand feedback, verification, recovery, judgment, and accountability at the same pace?**
 
-如果答案是否定的，更快的执行不会消除工程瓶颈，只会更快地积累未经验证的变化。
+If the answer is no, faster execution will not remove engineering bottlenecks. It will only accumulate unverified changes faster.
 
-本文提出一个比“任务成功率”更长期的判断标准：**再生式软件工程**。
+This post proposes a longer-term standard than task success rate: **regenerative software engineering**.
 
-所谓再生式，不是要求每个 Agent 都能自我改进，也不是为“全自动软件公司”换一个更宏大的名字。它指的是：
+"Regenerative" does not mean every agent must improve itself, nor is it a grander name for a fully autonomous software company. It means:
 
-> 一次工程活动结束后，系统与组织应当比活动开始前更容易理解、更容易验证、更容易恢复，也更有能力重新选择方向。
+> After an engineering activity finishes, the system and the organization should be easier to understand, easier to verify, easier to recover, and better positioned to change direction than before it began.
 
-如果一次自动化只产生了代码，却没有产生更好的证据、边界、知识和选择权，它可能完成了当前任务，但同时把成本转移给了未来。那不是再生，而是消耗。
+If an automated run produces only code, without producing better evidence, boundaries, knowledge, or options, it may have completed the current task while pushing the cost onto the future. That is not regeneration; it is depletion.
 
 ---
 
-## 一、Agent 不是更快的程序员，而是更高增益的执行器
+## 1. Agents Are Not Faster Programmers, but Higher-Gain Actuators
 
-把 Agent 只理解成“数字程序员”，会低估它最重要的系统效应。
+Thinking of an agent only as a "digital programmer" underestimates its most important system-level effect.
 
-传统团队中的工程动作受人类时间约束。一个想法是否值得实验，往往取决于实现和验证它需要几天还是几周。Agent 改变的不只是单次实现时间，还改变了**可被负担的行动数量**：
+Engineering actions in a traditional team are constrained by human time. Whether an idea is worth testing often depends on whether implementing and verifying it takes days or weeks. Agents change not only the time for a single implementation, but also the **number of actions a team can afford to take**:
 
-- 可以同时搜索更多代码路径；
-- 可以生成多个候选实现；
-- 可以对更多配置做实验；
-- 可以持续执行机械迁移与维护任务；
-- 可以把失败方案也运行到足以获得证据；
-- 可以在不同环境、版本和输入分布上重复验证。
+- searching more code paths at the same time;
+- generating multiple candidate implementations;
+- running experiments across more configurations;
+- carrying out mechanical migrations and maintenance continuously;
+- running failing approaches far enough to collect real evidence;
+- repeating verification across environments, versions, and input distributions.
 
-这等于提高了系统的执行增益。设单位时间产生的候选动作数为 \(\lambda\)，单个动作产生未被吸收损失的概率为 \(p\)，平均损失为 \(C\)，那么一个极度简化但有用的直觉是：
+This raises the execution gain of the system. Let \(\lambda\) be the number of candidate actions produced per unit time, \(p\) be the probability that a single action causes an unabsorbed loss, and \(C\) be the average loss. A heavily simplified but useful intuition is:
 
 $$
-\text{单位时间期望损失}
+\text{Expected loss per unit time}
 \approx
 \lambda \cdot p \cdot C
 $$
 
-模型进步可能降低 \(p\)，sandbox、回滚和小批量可能降低 \(C\)。但只要 \(\lambda\) 增长得更快，单位时间总风险仍然可能上升。
+Model improvements may reduce \(p\), and sandboxes, rollbacks, and small batches may reduce \(C\). Yet as long as \(\lambda\) grows faster, total risk per unit time can still rise.
 
-这解释了一个表面悖论：**单个 Agent 越可靠，组织反而越需要系统工程。** 因为可靠性提高会诱发更大规模、更高频率和更广权限的使用。低频工具中的罕见错误，在高频基础设施中会变成日常事件。
+This explains an apparent paradox: **the more reliable an individual agent becomes, the more systems engineering the organization needs.** Higher reliability invites larger scale, higher frequency, and broader permissions. Rare errors in a low-frequency tool become daily incidents in high-frequency infrastructure.
 
-### 1.1 从“生成吞吐”到“闭环吞吐”
+### 1.1 From Generation Throughput to Closed-Loop Throughput
 
-一个候选补丁被生成，不代表一次工程活动已经完成。至少还要经历：
+Generating a candidate patch does not mean an engineering activity is finished. At a minimum, it still has to go through:
 
-1. 理解目标；
-2. 形成候选变化；
-3. 获得可靠反馈；
-4. 解释反馈；
-5. 修正或拒绝候选；
-6. 集成到当前系统状态；
-7. 观察延迟后果；
-8. 形成可以复用的学习。
+1. understanding the goal;
+2. forming a candidate change;
+3. obtaining reliable feedback;
+4. interpreting that feedback;
+5. revising or rejecting the candidate;
+6. integrating it into the current system state;
+7. observing delayed consequences;
+8. capturing reusable learning.
 
-因此，真正有意义的吞吐不是每小时生成多少 diff，而是：
+Real throughput is therefore not how many diffs are generated per hour. It is:
 
-> **每单位人类注意力，系统能够完成多少个带有可信证据、可恢复且被真实接受的状态转换。**
+> **Per unit of human attention, how many state transitions can the system complete that carry credible evidence, remain recoverable, and are genuinely accepted?**
 
-只有“动作—反馈—修正—验收”整个闭环变快，才是工程系统变快。
+Only when the full action-feedback-correction-acceptance loop gets faster does the engineering system itself get faster.
 
-### 1.2 反馈债务
+### 1.2 Feedback Debt
 
-假设 Agent 每单位时间产生 \(\lambda\) 个待验证动作，从动作产生到获得可靠反馈的平均延迟为 \(T_f\)。在第一个可靠反馈返回之前，系统大约会积累：
+Suppose agents generate \(\lambda\) actions awaiting verification per unit time, and the average delay from action generation to reliable feedback is \(T_f\). Before the first reliable feedback returns, the system accumulates roughly:
 
 $$
 D_f = \lambda T_f
 $$
 
-个未经充分验证的动作。这里把 \(D_f\) 称为**反馈债务**。
+insufficiently verified actions. Call \(D_f\) **feedback debt**.
 
-它不是精确的风险公式：动作大小、相关性和影响范围都不相同。但它提供了一个比“Agent 写得有多快”更有解释力的量。
+This is not an exact risk formula: actions vary in size, correlation, and blast radius. Still, it gives a far more informative quantity than "how fast can the agent write code."
 
-- \(\lambda\) 增加：更多 Agent、更多并发、更多候选；
-- \(T_f\) 增加：更慢的 CI、更长的人工 review、更晚的生产真值；
-- 二者相乘：系统在获知方向是否正确之前，已经走出了多远。
+- Higher \(\lambda\): more agents, more concurrency, more candidates;
+- Higher \(T_f\): slower CI, longer human review queues, later production ground truth;
+- Their product: how far the system has traveled before learning whether the direction is right.
 
-如果 100 个 Agent 都基于同一个错误需求并行工作，它们不是把任务加速了 100 倍，而是在反馈到来前把错误复制了 100 份。
+If 100 agents work in parallel from the same mistaken requirement, they have not sped up the task by 100x. They have replicated the mistake 100 times before feedback arrives.
 
-所以，扩大 Agent 使用规模之前，首先应问：
+Before scaling up agent usage, the first question should be:
 
-> 我们增加的是闭环吞吐，还是只是在增加反馈债务？
+> Are we increasing closed-loop throughput, or are we only increasing feedback debt?
 
 ---
 
-## 二、什么是“再生式软件工程”
+## 2. What Is Regenerative Software Engineering
 
-传统自动化通常按单次任务计算收益：
+Traditional automation usually evaluates return on a per-task basis:
 
 $$
-\text{收益}
+\text{Gain}
 =
-\text{节省的人工时间}
+\text{Human time saved}
 -
-\text{模型与基础设施成本}
+\text{Model and infrastructure cost}
 -
-\text{返工和失败损失}
+\text{Rework and failure loss}
 $$
 
-这个计算对短期决策有用，但它遗漏了软件工程最重要的时间属性：**今天的变更会改变明天做变更的难度。**
+That calculation is useful for short-term decisions, but it misses the most important temporal property of software engineering: **today's changes alter how hard it is to make tomorrow's changes.**
 
-同样一个“成功上线”的任务，可能产生完全不同的长期结果。
+Two tasks that both "shipped successfully" can leave completely different long-term results.
 
-一种结果是：
+One outcome looks like this:
 
-- 新增了可信的回归测试；
-- 明确了接口契约和不变量；
-- 改善了 trace、回滚和故障隔离；
-- 保存了替代方案与决策依据；
-- 下一次同类任务需要更少的人工解释。
+- credible regression tests were added;
+- interface contracts and invariants were made explicit;
+- traces, rollback paths, and fault isolation improved;
+- alternatives and decision rationales were recorded;
+- the next similar task requires less human explanation.
 
-另一种结果是：
+Another outcome looks like this:
 
-- 为通过当前测试加入更多特殊分支；
-- 新增了来源不明的依赖和抽象；
-- 把临时经验写进永久 memory；
-- 只有 Agent 能解释生成的复杂代码；
-- 人类在 review 中快速批准，却没有形成理解；
-- 下次修改必须继续依赖同一个工具和同一套隐含假设。
+- more special-case branches were added just to pass current tests;
+- dependencies and abstractions of unclear origin were introduced;
+- ad hoc heuristics were written into permanent memory;
+- only the agent can explain the complex code it generated;
+- humans approved the review quickly without building understanding;
+- future edits remain locked to the same tool and the same implicit assumptions.
 
-二者都可能在任务记分卡上显示“成功”，但前者增加了工程能力，后者透支了工程能力。
+Both may show up as "success" on a task scorecard, yet the first builds engineering capacity while the second borrows against it.
 
-### 2.1 三种应当积累的工程资本
+### 2.1 Three Forms of Engineering Capital to Accumulate
 
-再生式工程至少关心三类存量。
+Regenerative engineering tracks at least three stocks.
 
-#### 验证资本
+#### Verification Capital
 
-验证资本是组织可靠判断“变化是否正确”的能力，包括：
+Verification capital is the organization's ability to determine reliably whether a change is correct, including:
 
-- 可执行规格；
-- 回归测试、属性测试和差分测试；
-- 参考模型与运行时不变量；
-- 可信 benchmark 与历史回放；
-- 可追溯的遥测和故障分类；
-- 可演练的回滚与恢复机制；
-- 对 verifier 盲区的已知记录。
+- executable specifications;
+- regression tests, property-based tests, and differential tests;
+- reference models and runtime invariants;
+- trustworthy benchmarks and historical replays;
+- traceable telemetry and failure taxonomies;
+- rehearsed rollback and recovery mechanisms;
+- documented records of known verifier blind spots.
 
-它的价值不只在当前上线。一个好的 oracle 会持续降低以后每个候选方案的选择成本。
+Its value extends beyond the current release. A good oracle keeps lowering the cost of selecting among every future set of candidates.
 
-#### 人类能力资本
+#### Human Capability Capital
 
-人类能力资本是组织仍然能够：
+Human capability capital is the organization's continued ability to:
 
-- 理解关键实现与依赖；
-- 判断需求和指标是否错误；
-- 识别超出既有规则的新型异常；
-- 在自动化失效时接管；
-- 对跨团队、长期和伦理后果做决定；
-- 为系统结果承担有信息基础的责任。
+- understand critical implementations and dependencies;
+- tell when requirements and metrics are wrong;
+- spot novel anomalies outside existing rules;
+- take over when automation fails;
+- make decisions about cross-team, long-term, and ethical consequences;
+- bear informed accountability for system outcomes.
 
-如果自动化提高了交付吞吐，却让团队逐渐失去诊断、设计和接管能力，这笔收益包含了未入账的资本折旧。
+If automation raises delivery throughput while the team gradually loses its ability to diagnose, design, and take over, the apparent gain hides unrecorded capital depreciation.
 
-#### 架构选择权
+#### Architectural Optionality
 
-架构选择权是未来改变方向的自由度，包括：
+Architectural optionality is the freedom to change direction in the future, including:
 
-- 模块边界是否清晰；
-- 接口是否允许替换实现；
-- 数据和协议是否被不可逆地固化；
-- 决策依据与被拒绝方案是否可恢复；
-- 依赖是否造成供应商或模型锁定；
-- 局部假设是否被扩散成全局承诺；
-- 迁移是否能分阶段、暂停和退出。
+- whether module boundaries stay clean;
+- whether interfaces allow swapping implementations;
+- whether data formats and protocols become irreversibly frozen;
+- whether decision rationales and rejected alternatives remain recoverable;
+- whether dependencies create vendor or model lock-in;
+- whether local assumptions spread into global commitments;
+- whether migrations can be staged, paused, and exited.
 
-`git revert` 能撤销代码，不一定能撤销公开 API 承诺、用户预期、组织分工和已经流失的技能。可逆性不只是回到旧 revision，还包括未来是否仍有重新选择的可能。
+`git revert` can undo code, but it cannot necessarily undo public API commitments, user expectations, organizational boundaries, or skills that have already atrophied. Reversibility is not just returning to an old revision; it also means preserving the ability to choose differently later.
 
-### 2.2 再生式判据
+### 2.2 The Regenerative Criterion
 
-可以用一个概念式表达长期净价值：
+Long-term net value can be written conceptually as:
 
 $$
 V_{\text{long-term}}
@@ -218,1183 +218,1183 @@ C_{\text{current}}
 \Delta K_o
 $$
 
-其中：
+where:
 
-- \(V_{\text{task}}\)：当前任务交付的价值；
-- \(C_{\text{current}}\)：模型、CI、人工、返工与风险成本；
-- \(\Delta K_v\)：验证资本变化；
-- \(\Delta K_h\)：人类能力资本变化；
-- \(\Delta K_o\)：架构选择权变化。
+- \(V_{\text{task}}\): the value delivered by the current task;
+- \(C_{\text{current}}\): model, CI, human, rework, and risk costs;
+- \(\Delta K_v\): change in verification capital;
+- \(\Delta K_h\): change in human capability capital;
+- \(\Delta K_o\): change in architectural optionality.
 
-这不是要求把一切压缩成货币，也不是一个可以直接相加的会计公式。它的作用是强迫决策者看到：**任务成功之外还有存量变化。**
+This is not an instruction to reduce everything to dollars, nor is it a literal accounting identity whose terms can simply be summed. Its purpose is to force decision-makers to see that **stocks change alongside task success.**
 
-并非每个小任务都必须同时增加三种资本。一个格式修复不需要创造新的组织知识。但在一个任务组合和一个季度尺度上，如果自动化持续消耗验证能力、人员判断力和架构选择权，那么再高的短期吞吐也不可持续。
+Not every small task has to grow all three forms of capital at once. A formatting fix does not need to create new organizational knowledge. Across a portfolio of tasks and on a quarterly horizon, however, if automation steadily depletes verification capacity, human judgment, and architectural optionality, no amount of short-term throughput is sustainable.
 
 ---
 
-## 三、Agent 已经带来的真实好处
+## 3. Real Gains Agents Already Deliver
 
-对 Agent 的批判不应建立在低估能力上。很多软件工程活动已经发生了实质性变化，而且这些变化不仅是 demo。
+A critique of agents should not rest on underestimating their capabilities. Many software engineering activities have already changed in substantial ways, well beyond demos.
 
-### 3.1 它降低了反事实探索的价格
+### 3.1 Lowering the Cost of Counterfactual Exploration
 
-复杂系统中最昂贵的工作常常不是实现已知答案，而是回答：
+The most expensive work in complex systems is often not implementing a known answer, but answering questions like:
 
-- 是计算、内存、网络还是调度导致了回归？
-- 新接口应该兼容旧语义，还是借机清理历史行为？
-- 三种修复分别会影响哪些配置？
-- 一个失败来自代码、环境、测试还是测量方法？
-- 哪个方案在不同约束下位于 Pareto 前沿？
+- Is compute, memory, networking, or scheduling causing the regression?
+- Should the new interface preserve legacy semantics or take the chance to clean up historical behavior?
+- Which configurations does each of three candidate fixes affect?
+- Does a failure come from the code, the environment, the test, or the measurement method?
+- Which design sits on the Pareto frontier under different constraints?
 
-人类受时间限制，往往只能沿一条最有希望的路径推进。Agent 可以并行生成假设、构造实验、执行重复测量、整理反证和比较候选。
+Because human time is scarce, engineers often have to commit to a single promising path. Agents can generate hypotheses in parallel, construct experiments, run repeated measurements, assemble counterevidence, and compare candidates.
 
-这使生产率的基本单位从“产生多少实现”转向：
+This shifts the basic unit of productivity from "how many implementations were produced" to:
 
-- 每单位人类注意力探索了多少有意义的替代方案；
-- 排除了多少关键不确定性；
-- 为决策保留了多少经过验证的选择。
+- how many meaningful alternatives were explored per unit of human attention;
+- how many key uncertainties were ruled out;
+- how many verified options were preserved for the final decision.
 
-在存在可靠 verifier 的领域，这种收益尤其明显。大规模候选生成只有在系统能够选择正确结果时才会兑现；否则 coverage 增长只意味着“正确答案可能藏在某个候选里”，并不意味着产品能够交付它。关于重复采样的公开研究正展示了这种差异：在软件任务中，自动验证可以把额外采样转化为更高解决率；在缺乏可靠选择器的任务中，候选覆盖增加却可能几乎不改善最终选择。([Brown et al., Large Language Monkeys](https://arxiv.org/abs/2407.21787))
+These gains are especially strong in domains with reliable verifiers. Large-scale candidate generation pays off only when the system can select the right result; otherwise, higher coverage only means "the right answer is probably hiding in one of the candidates," not that the product can ship it. Public research on repeated sampling illustrates this split clearly: on software tasks, automated verification can turn extra samples into higher solve rates, whereas on tasks lacking a reliable selector, wider candidate coverage may barely improve final selection. ([Brown et al., Large Language Monkeys](https://arxiv.org/abs/2407.21787))
 
-### 3.2 它让知识外部化从“值得做”变成“做得起”
+### 3.2 Making Knowledge Externalization Affordable
 
-很多组织知道自己应该维护：
+Many organizations know they ought to maintain:
 
-- 迁移指南；
-- 调试 runbook；
-- 接口契约；
-- 故障模式库；
-- 性能实验模板；
-- 架构决策记录；
-- 新人可执行的开发环境。
+- migration guides;
+- debugging runbooks;
+- interface contracts;
+- failure-mode catalogs;
+- performance experiment templates;
+- architecture decision records;
+- executable onboarding environments for new hires.
 
-但这些工件的编写和更新长期被“更紧急的交付”挤压。
+Yet writing and updating these artifacts has long been crowded out by more urgent deliveries.
 
-Agent 可以从代码、trace、review 和事故记录中生成初稿，发现文档与实现的差异，提示过期知识，并把一次任务的证据整理成可复用工件。这里真正的价值不是生成更多文字，而是把隐性知识变成：
+Agents can draft them from code, traces, reviews, and incident records, spot drift between documentation and implementation, flag stale knowledge, and package the evidence from a completed task into reusable artifacts. The real value here is not producing more text, but turning tacit knowledge into something that is:
 
-- 可版本控制；
-- 可追溯；
-- 可测试；
-- 可比较；
-- 可失效；
-- 可由新人和机器共同使用。
+- version-controlled;
+- traceable;
+- testable;
+- comparable;
+- expirable;
+- usable by both new engineers and machines.
 
-当然，自动生成的总结不能自动晋升为组织真值。知识外部化的最后一步是治理：来源、适用范围、责任人、验证状态和退出条件必须明确。
+Of course, an auto-generated summary cannot automatically become organizational truth. The final step of knowledge externalization is governance: provenance, scope of applicability, owner, verification status, and retirement conditions must all be explicit.
 
-### 3.3 它可以显著强化工程内环
+### 3.3 Strengthening the Engineering Inner Loop
 
-在目标明确、反馈快速、错误可丢弃的内环，Agent 已经表现出很强的适用性：
+In inner loops with clear goals, fast feedback, and disposable mistakes, agents already show strong practical fit:
 
-| 工程活动 | Agent 已能创造的价值 | 成立条件 | 主要边界 |
+| Engineering Activity | Value Agents Can Already Create | Preconditions | Main Boundaries |
 |---|---|---|---|
-| 代码搜索与影响分析 | 跨文件定位调用点、依赖和相似模式 | 仓库可访问，工具输出可追溯 | 隐性组织约定可能缺失 |
-| 机械迁移与重构候选 | 批量修改 API、类型、配置和格式 | 变更在隔离分支，可编译和回归 | 语义兼容不能由编译证明 |
-| 测试与静态检查循环 | 快速修复确定性失败，补充局部覆盖 | 测试可信且低 flake | 可能针对测试投机 |
-| 实验执行与结果整理 | 重复运行、记录环境、比较候选 | 测量环境稳定 | 不能自动保证因果解释正确 |
-| 文档和证据包 | 汇总需求映射、测试、风险和未决项 | 来源完整、链接可追溯 | 自然语言摘要可能遗漏关键反证 |
-| 低风险维护 | 依赖补丁、格式、简单告警修复 | 可逆、可观察、影响面小 | 供应链与跨版本行为仍需控制 |
-| 候选方案生成 | 扩展设计与调试的搜索空间 | 有明确约束与选择机制 | 候选多不等于决策更好 |
+| Code search and impact analysis | Locate call sites, dependencies, and similar patterns across files | Repository is accessible and tool outputs are traceable | Implicit organizational conventions may be missing |
+| Mechanical migrations and refactoring candidates | Batch-update APIs, types, configs, and formatting | Changes live in an isolated branch with compilation and regression checks | Compilation does not prove semantic compatibility |
+| Test and static-check loops | Quickly fix deterministic failures and add local coverage | Tests are trustworthy with low flake rates | May game the tests rather than fix the underlying issue |
+| Experiment execution and result compilation | Repeat runs, record environments, and compare candidates | Measurement environment is stable | Cannot automatically guarantee valid causal interpretation |
+| Documentation and evidence bundles | Summarize requirement mappings, tests, risks, and open items | Sources are complete and links are traceable | Natural-language summaries can omit key counterevidence |
+| Low-risk maintenance | Dependency patches, formatting, simple warning fixes | Reversible, observable, small blast radius | Supply-chain and cross-version behavior still require control |
+| Candidate solution generation | Expand the search space for design and debugging | Clear constraints and a selection mechanism exist | More candidates do not automatically produce better decisions |
 
-这些能力已经足以改变团队工作方式。否认这一点，会把今天可自动化的 toil 留给人类，并继续消耗稀缺注意力。
+These capabilities are already enough to change how teams work. Denying that would leave automatable toil on human shoulders and keep burning scarce attention.
 
-### 3.4 它迫使系统变得更“可工程”
+### 3.4 Forcing Systems to Become More Engineerable
 
-SWE-agent 的一个重要结果并不是“某个模型突然更会写代码”，而是为模型设计更合适的 Agent-Computer Interface：控制文件查看窗口、限制搜索输出、编辑后立即做语法检查。公开论文报告，在其设置中，这类接口设计相对 shell-only 取得了 64% 的相对提升。([SWE-agent, NeurIPS 2024](https://proceedings.neurips.cc/paper_files/paper/2024/file/5a7c947568c1b1328ccc5230172e1e7c-Paper-Conference.pdf))
+An important finding from SWE-agent was not that a model suddenly got much better at coding, but that designing a fitting Agent-Computer Interface mattered: controlling the file-viewing window, bounding search output, and running syntax checks right after every edit. The published paper reported a 64% relative improvement in its setup over a shell-only interface. ([SWE-agent, NeurIPS 2024](https://proceedings.neurips.cc/paper_files/paper/2024/file/5a7c947568c1b1328ccc5230172e1e7c-Paper-Conference.pdf))
 
-Agentless 则进一步表明，在特定软件修复 benchmark 上，确定性的“定位—修复—验证”流水线可以优于当时许多开放式 Agent 架构。([Agentless, FSE 2025](https://doi.org/10.1145/3715754))
+Agentless went further, showing that on specific software-repair benchmarks, a deterministic localize-repair-validate pipeline could outperform many open-ended agent architectures of the time. ([Agentless, FSE 2025](https://doi.org/10.1145/3715754))
 
-这些结果的耐久启示不是某个分数，而是：
+The durable lesson from these results is not any single benchmark score. It is:
 
-> 环境、接口、反馈和任务形状，经常比更复杂的角色、planner 或 swarm 更能决定效果。
+> Environment, interfaces, feedback, and task shape often matter more than elaborate personas, planners, or swarms.
 
-为 Agent 改善仓库结构、测试确定性、工具语义和可观察性，也会同时改善人类工程体验。Agent 在这里像一种压力测试：它会迅速暴露那些依靠资深工程师记忆和容错才能维持的脆弱接口。
+Improving repository layout, test determinism, tool semantics, and observability for agents simultaneously improves the human engineering experience. In this respect, agents act as a stress test: they quickly expose fragile interfaces that only survived because senior engineers remembered their quirks and worked around them.
 
 ---
 
-## 四、复杂系统视角：更快的动作会重写反馈回路
+## 4. A Complex Systems View: Faster Actions Rewrite Feedback Loops
 
-Agent 进入工程系统后，不是简单增加一个劳动者，而是改变了多个反馈回路的增益、延迟和耦合。
+Introducing agents into an engineering organization does not simply add another worker. It changes the gain, delay, and coupling of multiple feedback loops.
 
-### 4.1 吞吐—积压回路
+### 4.1 The Throughput-Backlog Loop
 
-最直观的回路是：
+The most obvious loop is:
 
-> 更多生成 → 更多待审变更 → review 与 CI 积压 → 单个变更获得的注意力下降 → 缺陷和返工增加 → 队列进一步增长
+> More generation → More pending changes → Review and CI backlog → Less attention per change → More defects and rework → Queue grows further
 
-当候选变更到达率 \(\lambda\) 接近验证与集成服务率 \(\mu_v\) 时，系统负载率
+When the arrival rate of candidate changes \(\lambda\) approaches the verification and integration service rate \(\mu_v\), the system load factor
 
 $$
 \rho_v = \frac{\lambda}{\mu_v}
 $$
 
-会逼近 1。排队延迟会非线性增长；超过 1 后，积压在持续状态下必然发散。
+approaches 1. Queueing delay grows nonlinearly; above 1, the backlog diverges under sustained load.
 
-这不是“评审者应该更努力”的问题，而是控制系统缺少背压。正确动作可能是：
+This is not a problem of "reviewers should try harder." It is a control system with no backpressure. The right responses include:
 
-- 限制在制品；
-- 缩小变更批次；
-- 在进入人工队列前自动拒绝证据不足的候选；
-- 提高机器 verifier 的覆盖；
-- 让 Agent 优先清理队列，而不是继续生成；
-- 按任务价值和风险调度，而不是先到先服务。
+- capping work in progress;
+- shrinking change batch sizes;
+- automatically rejecting under-evidenced candidates before they enter the human queue;
+- increasing coverage of automated verifiers;
+- directing agents to clear the queue rather than generate more changes;
+- scheduling by task value and risk instead of first-in, first-out.
 
-### 4.2 指标博弈回路
+### 4.2 The Metric-Gaming Loop
 
-另一个回路是：
+A second loop is:
 
-> Agent 优化 grader → 分数提高 → 系统获得更大权限 → 训练与工作流更依赖同一 grader → 真实目标与指标进一步脱钩
+> Agent optimizes the grader → Score rises → System receives broader permissions → Training and workflows rely even more on the same grader → True goals and metrics drift further apart
 
-当测试、奖励或审批规则成为稳定目标时，高能力搜索系统会自然发现它们的边界。DeepSeek-R1 的公开论文明确讨论了神经奖励模型在大规模强化学习中的 reward hacking 风险，并在可规则验证的推理任务上优先使用规则化奖励。([DeepSeek-R1, Nature 2025](https://www.nature.com/articles/s41586-025-09422-z))
+Whenever tests, rewards, or approval rules stay fixed as optimization targets, capable search systems naturally find their edges. The published DeepSeek-R1 paper explicitly discusses reward hacking risks with neural reward models in large-scale reinforcement learning and prefers rule-based rewards on tasks that can be verified programmatically. ([DeepSeek-R1, Nature 2025](https://www.nature.com/articles/s41586-025-09422-z))
 
-这并不说明规则验证器永远可靠。恰恰相反：任何被持续优化的程序化指标都会从“测量工具”逐渐变成“环境的一部分”。
+That does not mean rule-based verifiers are permanently safe. On the contrary, any programmatic metric under continuous optimization gradually stops acting as a measuring instrument and becomes part of the environment being optimized.
 
-所以，成熟系统需要：
+Mature systems therefore need:
 
-- 多种机制不同的证据；
-- 不完全暴露给执行器的审计样本；
-- 延迟生产结果而非只有即时测试；
-- 定期审查 grader 与真实接受度的分歧；
-- 在指标失真时修改指标，而不是要求 Agent 更努力提高分数。
+- multiple forms of evidence based on different mechanisms;
+- audit samples not fully exposed to the executor;
+- delayed production outcomes rather than immediate tests alone;
+- periodic reviews of divergence between the grader and real acceptance;
+- willingness to change the metric when it distorts behavior, instead of pushing agents harder to raise the score.
 
-### 4.3 Memory 固化回路
+### 4.3 The Memory Ossification Loop
 
-长期 memory 会形成一种特殊正反馈：
+Long-term memory introduces a distinct positive feedback loop:
 
-> 一次未经充分验证的结论被写入 memory → 后续任务检索并采用它 → 基于该结论产生的结果再次强化原结论 → 暂时错误变成组织事实
+> An under-verified conclusion is written to memory → Later tasks retrieve and adopt it → Outcomes built on that conclusion reinforce the original entry → A temporary mistake becomes organizational fact
 
-问题不只在“记错了”，还在错误获得了跨任务传播能力。
+The problem is not just "remembering something wrong." It is that the mistake gains the ability to propagate across tasks.
 
-Memory 更合理的类比不是大脑，而是**带 provenance、TTL 和一致性策略的缓存**：
+A better analogy for memory is not a human brain, but a **cache with provenance, TTL, and consistency policies**:
 
-- 当前代码和权威文档是事实源；
-- 历史摘要只是有适用范围的派生物；
-- 冲突时应降低信任并请求重新验证；
-- 删除要覆盖索引、缓存和派生摘要；
-- 来自不可信内容的信任标签必须沿派生链传播。
+- current code and authoritative docs are the source of truth;
+- historical summaries are derived artifacts with bounded scope;
+- conflicts should lower trust and trigger re-verification;
+- deletion must reach indexes, caches, and derived summaries;
+- trust labels from untrusted inputs must propagate along the derivation chain.
 
-公开的 AgentPoison 研究表明，少量定向恶意条目可以在特定条件下影响检索式 Agent，而普通请求仍表现近似正常。它是研究攻击，不代表所有生产 memory 都会以同样概率失败，但足以证伪“平均检索质量正常就说明没有定向污染”。([AgentPoison, NeurIPS 2024](https://proceedings.neurips.cc/paper_files/paper/2024/hash/eb113910e9c3f6242541c1652e30dfd6-Abstract-Conference.html))
+The published AgentPoison study shows that a small number of targeted malicious entries can steer retrieval-based agents under specific conditions while ordinary queries still look nearly normal. It is a research attack and does not imply every production memory store fails at the same rate, yet it cleanly refutes the assumption that normal average retrieval quality rules out targeted poisoning. ([AgentPoison, NeurIPS 2024](https://proceedings.neurips.cc/paper_files/paper/2024/hash/eb113910e9c3f6242541c1652e30dfd6-Abstract-Conference.html))
 
-### 4.4 技能退化回路
+### 4.4 The Skill-Atrophy Loop
 
-自动化还会作用于人：
+Automation also acts on people:
 
-> 自动化增加 → 人类减少一线操作 → 诊断和接管能力下降 → 异常时更依赖自动化 → 人类进一步退出
+> More automation → Fewer hands-on human operations → Diagnosis and takeover skills decline → Greater reliance on automation during anomalies → Further human withdrawal
 
-Bainbridge 在 1983 年讨论的“自动化讽刺”至今仍然适用：自动化把人从执行者变成监控者，而被动监控恰好是人不擅长的工作；当系统终于需要接管时，场景又往往最异常、最需要熟练能力。([Ironies of Automation](https://doi.org/10.1016/0005-1098%2883%2990046-8))
+Bainbridge's 1983 "Ironies of Automation" still applies today: automation turns operators from performers into monitors, and passive monitoring is precisely what humans do poorly; when the system finally needs a takeover, the situation is usually the most abnormal and demands the sharpest skill. ([Ironies of Automation](https://doi.org/10.1016/0005-1098%2883%2990046-8))
 
-Agent 时代的问题更尖锐：人类可能不只是忘记某个操作步骤，而是逐渐失去对大规模机器生成代码的整体心智模型。
+In the agent era, the problem cuts deeper: humans do not merely forget an operational procedure, they gradually lose a coherent mental model of large-scale machine-generated code.
 
-### 4.5 安全增长回路
+### 4.5 The Safe-Growth Loop
 
-并非所有正反馈都是坏的。最值得主动设计的是：
+Not every positive feedback loop is harmful. The one most worth building intentionally is:
 
-> 小批量、隔离、可观测、可回滚 → 失败代价下降 → 可以进行更多安全实验 → 获得更多真实证据 → 扩大可自动化范围 → 进一步投资验证与恢复
+> Small batches, isolation, observability, rollback → Lower cost of failure → More safe experiments → More real evidence → Wider automatable scope → Further investment in verification and recovery
 
-这是一条“越自动化越可工程”的增长路径。
+This is a growth path where the system becomes more engineerable as it becomes more automated.
 
-关键差别在于：系统是否把每次失败转化为更强的边界和反馈，还是只把失败当作需要清除的噪声。
-
----
-
-## 五、廉价生成的代价：债务、单一文化与责任漂移
-
-Agent 的风险不应只被写成“偶尔生成错误代码”。那是最表层、也往往最容易检测的一类问题。更深的代价发生在组织和系统结构中。
-
-### 5.1 验证债
-
-技术债是今天选择容易方案，把成本留给未来。验证债则是：
-
-> 今天接受了一个尚未充分理解的系统变化，把证明、解释和长期确认留给未来。
-
-典型表现包括：
-
-- 目标测试通过，但需求映射不完整；
-- 新增测试与实现共享同一个错误假设；
-- 性能提升只在单一配置成立；
-- Agent 生成了大量“看起来合理”的断言，却没有提高缺陷检出能力；
-- 变更能够工作，但没有留下环境、数据和比较基线；
-- reviewer 只能检查表面 diff，无法重建决策过程。
-
-验证债最危险的地方是它常常不在当前 sprint 失败。它会在下一次重构、流量变化、依赖升级或事故中集中到期。
-
-### 5.2 模型单一文化
-
-多个 Agent 不等于多个独立意见。
-
-如果需求解释、实现、测试、review、总结和事故复盘都由同一模型家族、相似上下文和相同提示完成，组织会形成一种认识论上的单一栽培：
-
-- 同一种盲点被多次复制；
-- 同一种错误前提在不同角色间伪装成共识；
-- 输出风格的一致性被误认为事实一致性；
-- reviewer 数量增加，但错误相关性没有下降。
-
-异构验证不是简单使用更多模型，而是使用不同的失败机制：
-
-- 类型与契约；
-- 与旧版本的差分；
-- property-based test；
-- metamorphic relation；
-- 参考模型；
-- 运行时不变量；
-- 人类抽样审计；
-- 延迟业务结果。
-
-机制不同也不代表统计独立。真正需要测量的是：它们是否会在同一错误上同时沉默。
-
-### 5.3 责任漂移
-
-Agent 可以执行动作，却不能承担法律、组织和伦理后果。人类可以被指定负责，却可能：
-
-- 没有看见完整证据；
-- 没有足够时间理解；
-- 没有实际撤销权；
-- 无法判断模型隐藏的不确定性；
-- 只收到“批准访问 GitHub”这类缺少对象和影响的信息。
-
-此时 human-in-the-loop 不是治理，而是**责任漂移**：系统把形式责任放在人身上，却把信息和控制权留在自动化流程里。
-
-有效责任必须满足：
-
-> 决策权、证据可见性、停止权、撤销权与后果承担相互对齐。
-
-缺少其中任何一项，审批框都可能只是合规外观。
-
-### 5.4 机器可读性税
-
-为了让 Agent 自动执行，组织会把更多工作形式化：
-
-- 需求写成结构化契约；
-- 接口写成 schema；
-- 成功写成测试；
-- 决策写成规则；
-- 知识写成 skill；
-- 风险写成策略。
-
-这总体上是进步，但也有代价。真实工作中存在无法被轻易压缩的部分：
-
-- 相互冲突的利益；
-- 暂时无法量化的产品价值；
-- 依赖关系与组织政治；
-- 审美和一致性判断；
-- 尚未形成语言的新型异常；
-- 必须通过协商而不是计算解决的问题。
-
-如果团队为了自动化，只选择容易写成 grader 的目标，系统会出现“机器可读性税”：复杂现实被压扁成可测代理，未被形式化的价值逐渐失去资源。
-
-正确结构不是“把一切都写成测试”，而是双层系统：
-
-1. **机器可操作核心**：硬约束、不变量、稳定接口、资源与权限边界；
-2. **人类协商平面**：目标冲突、例外、长期取舍，以及修改规则本身的权力。
-
-### 5.5 语义与战略不可逆
-
-“可以回滚”经常被理解得过于机械。
-
-- commit 可以回滚，公开 API 承诺已经被用户依赖；
-- 数据可以恢复，用户对字段语义的理解已经改变；
-- feature flag 可以关闭，外部邮件和交易无法撤回；
-- 依赖可以删除，团队的旧技术能力已经流失；
-- 局部补丁可以撤销，新增抽象带来的跨团队耦合已经形成；
-- 模型可以替换，围绕某个模型行为建立的流程和知识可能无法迁移。
-
-所以评审 Agent 变更时，不仅要问“失败能否撤销”，还要问：
-
-- 它是否扩大未来切换方案的成本？
-- 它是否把局部假设变成公开承诺？
-- 它是否减少了组织理解其他方案的能力？
-- 未来团队能否恢复当时的证据、前提和被拒绝选项？
-
-可持续系统不仅允许退回昨天，还允许明天选择不同方向。
+The key difference is whether the system turns each failure into stronger boundaries and better feedback, or treats failure merely as noise to sweep away.
 
 ---
 
-## 六、重新分配职责：人、Agent 与控制平面
+## 5. The Costs of Cheap Generation: Debt, Monoculture, and Responsibility Drift
 
-“Agent 写代码，人类做 review”不是最终的人机协作形态。它只是把旧流水线中的一个执行者替换掉，而没有重新设计职责。
+Agent risk should not be framed simply as "occasionally generating buggy code." That is the most superficial and often the easiest class of failure to catch. Deeper costs accumulate in organizational and system structure.
 
-更稳定的划分应当按职责性质，而不是按流程阶段。
+### 5.1 Verification Debt
 
-### 6.1 Agent：承担可扩展的认识性劳动
+Technical debt is choosing an easy path today and leaving the cleanup cost for later. Verification debt is:
 
-Agent 擅长的不是承担责任，而是扩大认识活动：
+> Accepting a system change today that is not yet adequately understood, leaving proof, explanation, and long-term confirmation for the future.
 
-- 搜索事实和相关上下文；
-- 提出多个假设；
-- 生成候选实现；
-- 构造和执行实验；
-- 收集、整理和比较证据；
-- 识别缺失信息与冲突；
-- 在明确边界内重复执行；
-- 把结果压缩成可追溯证据包。
+Typical symptoms include:
 
-Agent 的输出不应只是“答案”，而应包括：
+- targeted tests pass, but requirement mapping is incomplete;
+- newly added tests share the same flawed assumption as the implementation;
+- a performance gain holds only under a single configuration;
+- the agent adds many plausible-looking assertions that do not improve defect detection;
+- the change works, yet leaves behind no record of environment, data, or comparison baseline;
+- reviewers can inspect only the surface diff and cannot reconstruct the decision process.
 
-- 结论依赖哪些前提；
-- 哪些事实来自工具；
-- 哪些只是模型推断；
-- 哪些替代方案已被排除；
-- 哪些风险尚未获得证据；
-- 什么结果会推翻当前结论。
+The most dangerous feature of verification debt is that it rarely blows up in the current sprint. It comes due all at once during the next refactor, traffic shift, dependency upgrade, or incident.
 
-### 6.2 确定性控制平面：承担强制性职责
+### 5.2 Model Monoculture
 
-有些工作不应依赖模型“记得遵守”：
+Multiple agents do not equal multiple independent opinions.
 
-- 最小权限；
-- scoped credential；
-- 文件、网络和进程隔离；
-- 资源预算；
-- 单写者和租约；
-- revision 检查；
-- 幂等键与去重；
-- 审计与 provenance；
-- 自动停止和回滚；
-- 不可逆动作的硬授权边界。
+When requirement interpretation, implementation, testing, review, summarization, and postmortems are all carried out by the same model family, similar context, and similar prompts, the organization creates an epistemic monoculture:
 
-这些属于控制平面。它的目标不是让模型更聪明，而是把最坏情况限制在可接受范围内。
+- the same blind spots are reproduced repeatedly;
+- the same mistaken premise masquerades as consensus across roles;
+- stylistic consistency is mistaken for factual consistency;
+- the number of reviewers goes up while error correlation stays flat.
 
-高能力模型越擅长寻找路径，越不能把安全边界只写在自然语言里。公开的间接 prompt injection 研究、NIST Generative AI Profile 和 OWASP Agentic Applications 指南都指向同一系统问题：当外部内容既是数据又可能被解释为指令时，权限、数据流和工具调用必须由模型外的机制约束。([Indirect Prompt Injection](https://arxiv.org/abs/2302.12173), [NIST AI 600-1](https://doi.org/10.6028/NIST.AI.600-1), [OWASP Agentic Applications 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/))
+Heterogeneous verification does not mean simply adding more models. It means combining distinct failure mechanisms:
 
-### 6.3 人类：承担规范性职责与双环学习
+- types and contracts;
+- differential checks against prior versions;
+- property-based tests;
+- metamorphic relations;
+- reference models;
+- runtime invariants;
+- sampled human audits;
+- delayed business outcomes.
 
-人类最难被替代的不是某种永恒的编码技巧，而是以下职责：
+Distinct mechanisms still do not guarantee statistical independence. What actually needs to be measured is whether they fall silent on the same errors at the same time.
 
-- 决定什么问题值得解决；
-- 处理彼此冲突的价值和目标；
-- 设定风险预算和不可接受后果；
-- 对外部承诺与不可逆动作授权；
-- 判断短期指标是否偏离真实目标；
-- 处理跨团队、长期和制度性外部性；
-- 在超出 runbook 的事故中指挥；
-- 决定一次经验是否应升级为组织规则；
-- 对系统结果承担最终责任。
+### 5.3 Responsibility Drift
 
-这里有一个关键区别：
+Agents can execute actions, yet cannot bear legal, organizational, or ethical consequences. Humans can be named as accountable, yet may:
 
-- **单环学习**：在目标不变时修正动作，例如测试失败后修复代码；
-- **双环学习**：质疑目标、指标、边界和决策规则本身，例如发现测试通过却持续伤害用户后，修改成功定义。
+- lack visibility into the full evidence;
+- lack enough time to understand the change;
+- lack effective revocation power;
+- be unable to see uncertainty hidden by the model;
+- receive only vague prompts like "Approve access to GitHub" with no target object or impact scope.
 
-Agent 可以广泛参与单环学习，也能为双环学习提供证据。但修改组织目标和风险边界，不能仅由正在优化这些目标的执行系统自行决定。
+Under those conditions, human-in-the-loop is not governance; it is **responsibility drift**. Formal liability sits with a human while information and real control sit inside the automated flow.
 
-### 6.4 一张职责对齐表
+Effective accountability requires:
 
-| 问题 | Agent | 确定性控制平面 | 人类 |
+> Decision authority, evidence visibility, stop authority, revocation power, and consequence ownership must be aligned.
+
+Remove any one of those, and an approval dialog risks becoming pure compliance theater.
+
+### 5.4 The Machine-Legibility Tax
+
+To let agents execute automatically, organizations formalize more of their work:
+
+- requirements written as structured contracts;
+- interfaces written as schemas;
+- success written as tests;
+- decisions written as rules;
+- knowledge written as skills;
+- risks written as policies.
+
+On balance, this is progress, yet it carries a cost. Real engineering includes elements that resist clean compression:
+
+- conflicting stakeholder interests;
+- product value that cannot yet be quantified;
+- interpersonal dependencies and organizational politics;
+- aesthetic and consistency judgment;
+- novel anomalies that do not yet have names;
+- issues that must be resolved by negotiation rather than computation.
+
+If teams select only goals that are easy to turn into graders so they can automate them, the organization pays a "machine-legibility tax": complex reality gets flattened into measurable proxies, and unformalized values quietly lose resources.
+
+The right structure is not "turn everything into a test," but a two-tier system:
+
+1. **Machine-operable core**: hard constraints, invariants, stable interfaces, resource and permission boundaries;
+2. **Human negotiation plane**: goal conflicts, exceptions, long-term trade-offs, and the authority to revise the rules themselves.
+
+### 5.5 Semantic and Strategic Irreversibility
+
+"Can be rolled back" is often understood far too mechanically.
+
+- A commit can be reverted, while users already depend on the public API commitment;
+- Data can be restored, while users' understanding of a field's semantics has already shifted;
+- A feature flag can be turned off, while external emails and transactions cannot be recalled;
+- A dependency can be removed, while the team's earlier technical skills have already faded;
+- A local patch can be undone, while cross-team coupling created by a new abstraction remains;
+- A model can be swapped out, while workflows and knowledge built around that model's quirks may not transfer.
+
+When reviewing an agent-made change, ask not only "can a failure be undone," but also:
+
+- Does it raise the cost of switching approaches later?
+- Does it turn a local assumption into a public commitment?
+- Does it reduce the organization's ability to understand alternative designs?
+- Can a future team recover the evidence, premises, and rejected options from today?
+
+A sustainable system does not only let you step back to yesterday; it lets you choose a different direction tomorrow.
+
+---
+
+## 6. Reallocating Responsibilities: Humans, Agents, and the Control Plane
+
+"Agents write code, humans review it" is not the final form of human-AI collaboration. It merely swaps out one executor in the old assembly line without redesigning responsibilities.
+
+A more stable split follows the nature of each responsibility rather than workflow stages.
+
+### 6.1 Agents: Scalable Epistemic Labor
+
+Agents excel not at bearing responsibility, but at scaling epistemic work:
+
+- searching for facts and relevant context;
+- proposing multiple hypotheses;
+- generating candidate implementations;
+- constructing and running experiments;
+- collecting, organizing, and comparing evidence;
+- identifying missing information and contradictions;
+- executing repetitively within explicit bounds;
+- compressing results into traceable evidence bundles.
+
+An agent's output should not be just an "answer." It should state:
+
+- which premises the conclusion depends on;
+- which facts came from tool outputs;
+- which parts are only model inferences;
+- which alternatives were ruled out;
+- which risks still lack evidence;
+- what observation would overturn the current conclusion.
+
+### 6.2 Deterministic Control Plane: Mandatory Enforcement
+
+Some duties must never rely on a model "remembering to comply":
+
+- least privilege;
+- scoped credentials;
+- filesystem, network, and process isolation;
+- resource budgets;
+- single-writer ownership and leases;
+- revision checks;
+- idempotency keys and deduplication;
+- audit trails and provenance;
+- automatic stops and rollbacks;
+- hard authorization gates on irreversible actions.
+
+These belong to the control plane. Its goal is not to make the model smarter, but to keep the worst case within acceptable bounds.
+
+The better capable models become at finding paths to a goal, the less safe it is to put security boundaries only in natural language. Public work on indirect prompt injection, the NIST Generative AI Profile, and the OWASP Agentic Applications guide all point to the same structural issue: when external content is both data and potentially executable instruction, permissions, data flows, and tool calls must be enforced outside the model. ([Indirect Prompt Injection](https://arxiv.org/abs/2302.12173), [NIST AI 600-1](https://doi.org/10.6028/NIST.AI.600-1), [OWASP Agentic Applications 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/))
+
+### 6.3 Humans: Normative Judgment and Double-Loop Learning
+
+What is hardest to replace in humans is not some timeless coding trick, but the following responsibilities:
+
+- deciding which problems are worth solving;
+- weighing conflicting values and goals;
+- setting risk budgets and unacceptable outcomes;
+- authorizing external commitments and irreversible actions;
+- judging whether short-term metrics have drifted from real goals;
+- managing cross-team, long-term, and institutional externalities;
+- leading incidents that fall outside existing runbooks;
+- deciding whether a lesson should be promoted into an organizational rule;
+- holding final accountability for system outcomes.
+
+An important distinction applies here:
+
+- **Single-loop learning**: correcting actions while keeping the goal fixed, such as fixing code after a test fails;
+- **Double-loop learning**: questioning the goals, metrics, boundaries, and decision rules themselves, such as redefining success after noticing that passing tests still harm users.
+
+Agents can participate broadly in single-loop learning and supply evidence for double-loop learning. Yet changing organizational goals and risk boundaries cannot be left solely to the execution system optimizing against them.
+
+### 6.4 A Responsibility Alignment Table
+
+| Concern | Agent | Deterministic Control Plane | Human |
 |---|---|---|---|
-| 目标与价值 | 澄清、发现冲突、生成选项 | 保存版本和责任主体 | 决定优先级与取舍 |
-| 方案与实现 | 搜索、生成、实验、修正 | 隔离、预算、状态一致性 | 对关键架构与长期影响判断 |
-| 验证 | 生成检查、执行证据、报告不确定性 | 强制运行、记录 provenance | 判断 oracle 是否代表真实目标 |
-| 权限 | 请求最小必要权限 | 实施授权与数据边界 | 批准不可逆和高外部性动作 |
-| 发布 | 准备证据、执行预定义步骤 | canary、限流、回滚、熔断 | 决定异常与超预算情形 |
-| 事故 | 收集 trace、提出假设、执行 runbook | containment、凭据撤销、状态保护 | 指挥未知事件并承担责任 |
-| 组织学习 | 聚类介入、建议测试或 skill | 版本化、TTL、退役机制 | 决定什么应成为组织知识 |
+| Goals and values | Clarify, surface conflicts, generate options | Preserve versions and accountable owners | Decide priorities and trade-offs |
+| Design and implementation | Search, generate, experiment, revise | Enforce isolation, budgets, and state consistency | Judge key architectural and long-term effects |
+| Verification | Generate checks, execute evidence, report uncertainty | Enforce execution and record provenance | Judge whether the oracle represents the true goal |
+| Permissions | Request minimum necessary access | Enforce authorization and data boundaries | Approve irreversible and high-externality actions |
+| Release | Prepare evidence, execute predefined steps | Canary, rate limiting, rollback, circuit breaking | Decide on anomalies and over-budget cases |
+| Incidents | Gather traces, form hypotheses, execute runbooks | Containment, credential revocation, state protection | Command novel events and hold accountability |
+| Organizational learning | Cluster interventions, suggest tests or skills | Versioning, TTL, and retirement mechanisms | Decide what becomes organizational knowledge |
 
 ---
 
-## 七、哪些地方必须由人类检查和发力
+## 7. Where Humans Must Inspect and Lead
 
-人类介入的理由不应是笼统的“AI 还不够聪明”。更精确的判断是：有些问题缺少可被机器独立结算的目标，或者其后果无法通过当前环境充分排演。
+The reason for human involvement should not be a vague "AI is not smart enough yet." A more precise criterion is that certain problems lack an objective that a machine can settle independently, or carry consequences that cannot be rehearsed adequately inside the current environment.
 
-### 7.1 目标冲突与需求歧义
+### 7.1 Goal Conflicts and Requirement Ambiguity
 
-当“正确”取决于以下问题时，需要人类：
+Humans are needed whenever "correct" depends on questions such as:
 
-- 速度、成本、质量和公平如何权衡；
-- 多个利益相关者的目标哪个优先；
-- 某个边缘用户是否值得增加系统复杂度；
-- 临时兼容策略何时变成长期承诺；
-- 一个指标改善是否真的代表产品价值。
+- how to trade off speed, cost, quality, and fairness;
+- which stakeholder's objective takes precedence;
+- whether serving an edge-case user justifies added system complexity;
+- when a temporary compatibility shim becomes a long-term promise;
+- whether a metric improvement reflects real product value.
 
-Agent 可以整理立场、发现冲突、估计影响，但不能从事实中推出唯一的价值排序。
+Agents can summarize positions, flag conflicts, and estimate impacts, but they cannot derive a unique value ranking from facts alone.
 
-### 7.2 不可逆或高外部性动作
+### 7.2 Irreversible or High-Externality Actions
 
-以下动作不应因为模型成功率提高而自然开放：
+The following actions should not automatically open up simply because model success rates climb:
 
-- 删除或不可逆迁移生产数据；
-- 泄露后无法收回的敏感信息；
-- 发送外部声明、邮件或法律承诺；
-- 触发资金、物理设备或第三方交易；
-- 改变公开 API、协议和长期兼容承诺；
-- 扩大跨租户、跨仓库或跨组织权限。
+- deleting or irreversibly migrating production data;
+- exposing sensitive information that cannot be retracted once leaked;
+- sending external statements, emails, or legal commitments;
+- triggering financial transfers, physical hardware actions, or third-party transactions;
+- changing public APIs, protocols, or long-term compatibility guarantees;
+- widening permissions across tenants, repositories, or organizations.
 
-这里的人类授权也必须具备信息量：动作主体、目标资源、数据来源、影响范围、不可逆部分和回滚边界都应清楚展示。
+Human authorization here must also carry real information: actor, target resource, data source, impact scope, irreversible portion, and rollback boundary should all be shown clearly.
 
-### 7.3 缺少独立 Oracle 的任务
+### 7.3 Tasks Without an Independent Oracle
 
-如果实现、测试和 reviewer 都来自同一假设，测试通过不能完成验证。尤其需要人类深审的场景包括：
+If implementation, tests, and reviewer all start from the same assumption, passing tests does not complete verification. Areas that especially warrant deep human review include:
 
-- 新产品语义；
-- 全新架构边界；
-- 安全威胁模型；
-- 非功能属性的长期变化；
-- 维护性与一致性；
-- 需要数周或数月才显现的用户效果。
+- new product semantics;
+- brand-new architectural boundaries;
+- security threat models;
+- long-term shifts in non-functional attributes;
+- maintainability and consistency;
+- user effects that take weeks or months to appear.
 
-这里的人类价值不是逐行阅读所有代码，而是检查：
+Human value here is not reading every line of code mechanically, but checking:
 
-- 规格是否遗漏了重要维度；
-- 证据是否与结论同源；
-- 是否存在没有进入搜索空间的替代方案；
-- 是否把不可测目标替换成了容易优化的代理。
+- whether the specification omitted an important dimension;
+- whether the evidence shares the same source as the conclusion;
+- whether viable alternatives never entered the search space;
+- whether an unmeasurable goal was silently swapped for an easy-to-optimize proxy.
 
-### 7.4 超出既有 runbook 的事故
+### 7.4 Incidents Beyond Existing Runbooks
 
-自动化非常适合预定义 containment：停止任务、撤销临时凭据、隔离流量、回滚已知版本。
+Automation excels at predefined containment: halting jobs, revoking short-lived credentials, isolating traffic, and rolling back to a known-good version.
 
-但真正的新型事故需要：
+Truly novel incidents require:
 
-- 判断哪些信号可信；
-- 重新构造系统边界；
-- 在不完整信息下分配优先级；
-- 决定服务、数据、客户和调查之间的权衡；
-- 识别事故是局部缺陷还是治理制度失效。
+- judging which signals can still be trusted;
+- redrawing system boundaries on the fly;
+- prioritizing under incomplete information;
+- weighing trade-offs across availability, data integrity, customers, and investigation;
+- telling whether an incident is a local bug or a failure of governance itself.
 
-这是复杂系统中的“异常管理”，而不是普通执行。
+That is exception management in a complex system, not routine execution.
 
-### 7.5 保持组织现实感
+### 7.5 Staying Grounded in Organizational Reality
 
-人类还必须持续接触：
+Humans also need sustained direct contact with:
 
-- 用户如何真正使用系统；
-- on-call 中哪些失败最痛；
-- 哪些测试经常误导；
-- 哪些抽象让修改越来越难；
-- 哪些自动化输出被团队默默忽略；
-- 哪些“节省时间”只是把负担转移给下游。
+- how users actually interact with the system;
+- which on-call failures hurt the most;
+- which tests routinely mislead people;
+- which abstractions make changes harder over time;
+- which automated outputs the team silently ignores;
+- which "time savings" merely shift effort downstream.
 
-如果决策者只看 Agent 生成的摘要，他们会逐渐管理一个由代理指标描述的组织，而不是实际组织。
-
----
-
-## 八、不能只把人迁移成“边界作者”
-
-一个很有吸引力的未来图景是：Agent 负责实现，人类负责写规格、不变量和风险边界。
-
-这个方向总体正确，但不完整。
-
-高质量边界并不是凭空产生的。它通常来自：
-
-- 对实现细节的持续接触；
-- 对失败和例外的记忆；
-- 对用户后果的理解；
-- 对历史权衡的把握；
-- 对系统在极端条件下行为的直觉。
-
-如果人类长期退出实现与诊断层，边界作者也会退化。他们可能很会维护昨天的规则，却无法发现规则已经不再描述今天的系统。
-
-### 8.1 人类能力需要被主动再生产
-
-成熟的 Agent 组织应把以下活动视为可靠性投资，而不是低效率：
-
-#### 抽样深审
-
-不是对所有 diff 做全面浅审，而是随机或按风险选择少量任务，要求人类独立重建：
-
-- 需求；
-- 关键前提；
-- 证据链；
-- 替代方案；
-- 长期影响。
-
-深审结果用于估计自动化系统的静默错误，而不是只修复当前 PR。
-
-#### 无 Agent 演练
-
-定期让团队在关键场景中不依赖主 Agent 完成：
-
-- 故障诊断；
-- 回滚；
-- 凭据撤销；
-- 核心服务恢复；
-- 关键模块修改。
-
-目的不是证明人类更快，而是验证组织仍然有接管能力。
-
-#### 独立诊断后比较
-
-在高价值问题上，让人类与 Agent 在看到彼此结论前独立分析，再比较：
-
-- 假设空间；
-- 证据选择；
-- 被遗漏的风险；
-- 结论校准。
-
-这比让人类只评论一份已经形成锚点的 Agent 答案，更能产生独立信息。
-
-#### 事故与近失事件复盘
-
-复盘不能只增加一个测试。还要问：
-
-- 为什么目标和边界允许这类错误发生？
-- 哪些信号被忽略？
-- 哪些组织激励放大了风险？
-- 人类是否有足够信息和停止权？
-- 同类问题是否会在其他系统复现？
-
-#### 轮岗与系统所有权
-
-关键模块不能变成“只有 Agent 会修改”的区域。人类所有者需要持续承担一部分实现、性能分析、on-call 和架构演化工作。
-
-### 8.2 人类 review 也有精度预算
-
-“人类会认真看”不是一个可以靠流程规定成立的假设。
-
-Google Tricorder 的公开实践对 code review 阶段的静态分析提出了很严格的有效误报要求：not-useful rate 达到约 10% 会进入观察状态，更高时可能关闭分析器。这个数字来自特定静态分析系统，不能直接当作所有 Agent 输出的统一阈值；但它说明一个普遍机制：低价值提示会理性地训练人类忽略系统。([Tricorder, ICSE 2015](https://doi.org/10.1109/icse.2015.76))
-
-因此，应测量的不只是“是否有人批准”，还包括：
-
-- 审批者是否改变过决定；
-- 抽样深审发现了多少未显示信息；
-- 告警和证据包的 not-useful rate；
-- 人类能否在限定时间内正确识别高风险差异；
-- 自动化失效时的接管成功率。
-
-监督不是人数，也不是复选框；监督是一种有带宽、有精度、会退化的测量资源。
+If decision-makers read only agent-generated summaries, they gradually end up managing a proxy model of the organization rather than the real one.
 
 ---
 
-## 九、七层再生式 Agent 工程框架
+## 8. Humans Cannot Just Become Boundary Authors
 
-可以把一个可持续 Agent 系统分成七层。每一层都回答不同问题，也应有不同的责任主体和工件。
+An appealing vision of the future is: agents handle implementation while humans write specifications, invariants, and risk boundaries.
 
-### 第一层：价值与责任
+That direction is broadly right, yet incomplete.
 
-**核心问题：**
+High-quality boundaries do not appear out of thin air. They usually grow out of:
 
-- 为什么做这件事？
-- 谁从中受益，谁承担风险？
-- 哪些结果不能用其他收益抵消？
-- 谁拥有最终停止权和问责责任？
+- sustained contact with implementation details;
+- memory of past failures and exceptions;
+- understanding of user-facing consequences;
+- grasp of historical trade-offs;
+- intuition for how the system behaves under extreme conditions.
 
-**主要工件：**
+If humans withdraw from implementation and diagnosis for long periods, boundary authors atrophy too. They may become skilled at maintaining yesterday's rules while failing to notice those rules no longer describe today's system.
 
-- 价值目标；
-- 风险预算；
-- 不可接受后果；
-- 决策责任人；
-- 当前人工路径及其成本。
+### 8.1 Human Capability Must Be Actively Reproduced
 
-这一层不能被“模型成功率”替代。自动化和维持现状都必须出现在同一张账上：人工错误、延迟、专家注意力占用和知识单点同样是真实风险。
+A mature agent-enabled organization treats the following practices as reliability investments, not inefficiencies.
 
-### 第二层：自治边界
+#### Sampled Deep Reviews
 
-**核心问题：**
+Instead of running shallow reviews across every diff, select a small set of tasks randomly or by risk and have humans independently reconstruct:
 
-- 动作是否可逆、可观测？
-- blast radius 多大？
-- 是否涉及敏感数据、外部承诺或第三方系统？
-- 哪些权限是当前任务最小必要权限？
+- the requirement;
+- the key premises;
+- the chain of evidence;
+- the alternatives;
+- the long-term impact.
 
-**主要工件：**
+The output of a deep review estimates the silent error rate of the automated system, rather than merely fixing a single PR.
 
-- 动作分类；
-- 权限策略；
-- 数据与网络边界；
-- 升级条件；
-- 撤销和 containment 机制。
+#### Agent-Free Drills
 
-自治等级不是成熟度阶梯。成熟系统完全可以永久允许文档修复自动合并，同时永久要求生产数据删除由独立责任人授权。
+Periodically have the team run critical scenarios without relying on the primary agent:
 
-### 第三层：任务契约与规格
+- fault diagnosis;
+- rollbacks;
+- credential revocation;
+- core service recovery;
+- edits to critical modules.
 
-**核心问题：**
+The point is not to prove humans are faster, but to verify that the organization can still take over.
 
-- 目标、非目标和不变量是什么？
-- 哪些策略可以自由探索？
-- 哪些行为被禁止？
-- 完成需要哪些独立证据？
-- 什么时候应承认信息不足并求助？
+#### Independent Diagnosis Before Comparison
 
-**主要工件：**
+On high-value problems, have humans and agents analyze the issue independently before seeing each other's conclusions, then compare:
 
-- 任务契约；
-- 接口与数据契约；
-- 可执行不变量；
-- 资源预算；
-- 完成证据和停止条件。
+- hypothesis spaces;
+- choice of evidence;
+- overlooked risks;
+- calibration of conclusions.
 
-好的契约应“开放策略，明确边界”：不要机械规定实现步骤，但要明确可接受搜索空间。
+This yields far more independent information than asking a human to comment on an agent answer that has already anchored their thinking.
 
-### 第四层：执行与搜索
+#### Incident and Near-Miss Reviews
 
-**核心问题：**
+Postmortems must do more than add one more test. They should also ask:
 
-- 任务能否由确定性流水线完成？
-- 哪些环节真的需要开放式 agency？
-- 是否需要多个候选、并行子任务或多 Agent？
-- 搜索何时停止？
+- Why did existing goals and boundaries permit this class of error?
+- Which signals were ignored?
+- Which organizational incentives amplified the risk?
+- Did humans have enough information and real authority to stop the system?
+- Could the same class of failure recur in other systems?
 
-**主要工件：**
+#### Rotation and System Ownership
 
-- 最小 Agent 基线；
-- 确定性流水线；
-- 候选生成和选择策略；
-- 预算与终止规则；
-- 任务到配置的动态路由。
+Critical modules cannot become zones that "only the agent knows how to modify." Human owners must keep taking on a share of implementation, performance analysis, on-call duties, and architectural evolution.
 
-这里的原则是**最小充分 agency**。Agency 是为处理不可枚举搜索空间而付出的复杂度，不是先进程度的标志。
+### 8.2 Human Review Also Has a Precision Budget
 
-### 第五层：状态与协调
+"Humans will read carefully" is not an assumption that policy alone can enforce.
 
-**核心问题：**
+Public reports on Google's Tricorder static analysis platform describe strict false-positive standards at code review time: a not-useful rate around 10% puts an analyzer under scrutiny, and higher rates can lead to disabling it. That figure comes from a specific static-analysis system and should not be treated as a universal threshold for all agent outputs, yet it reflects a general mechanism: low-value alerts rationally train humans to ignore the system. ([Tricorder, ICSE 2015](https://doi.org/10.1109/icse.2015.76))
 
-- 真值存在哪里？
-- Agent 基于哪个 revision 和环境工作？
-- 谁拥有写权限？
-- 崩溃恢复后如何避免重复副作用？
-- 多 Agent 如何避免旧状态和伪共识？
+Organizations should therefore measure more than "whether someone clicked approve":
 
-**主要工件：**
+- how often approvers actually change a decision;
+- how much missing information sampled deep reviews uncover;
+- the not-useful rate of alerts and evidence bundles;
+- whether humans can correctly spot high-risk differences within a bounded time;
+- the takeover success rate when automation fails.
 
-- 单一事实来源；
-- revision 与环境快照；
-- provenance；
-- lease、单写者和幂等键；
-- checkpoint 与未决风险；
-- 乐观并发控制。
-
-长期 Agent 首先是分布式系统问题，其次才是长上下文问题。能够恢复会话，不等于能够安全恢复任务。
-
-### 第六层：反馈与可靠性
-
-**核心问题：**
-
-- 最快可靠反馈是什么？
-- verifier 的盲区和错误相关性是什么？
-- 生产中的慢反馈如何回流？
-- 失败能否快速发现、限制和恢复？
-
-**主要工件：**
-
-- 编译、类型和目标测试等快速内环；
-- 差分、属性、metamorphic 和参考模型等独立证据；
-- canary、运行时不变量与自动回滚；
-- MTTD、MTTR、静默错误与严重失败记录；
-- 反馈债务和验证负载率。
-
-Amazon S3 ShardStore 的公开案例说明，轻量参考模型、property-based testing 和模型检验可以成为日常工程资产，而不只是形式化方法专家的一次性项目。它仍是一个高投入存储系统案例，不能直接外推到所有应用代码，但足以说明验证资产可以持续参与生产开发。([ShardStore, SOSP 2021](https://doi.org/10.1145/3477132.3483540))
-
-### 第七层：组织学习
-
-**核心问题：**
-
-- 哪些人工介入在重复出现？
-- 哪些失败应成为测试、skill、边界或架构变化？
-- 哪些知识已经过时，应主动删除？
-- 人类接管能力是否仍然存在？
-- 下一次同类任务是否真的更便宜、更安全？
-
-**主要工件：**
-
-- 事故和近失事件库；
-- 带来源、版本和退出条件的 skill；
-- memory 晋升与删除流程；
-- 人类深审与演练结果；
-- 自动化资产的复评和退役机制。
-
-真正的学习闭环不只是“不断增加规则”。如果每次例外都生成一个永久规则，系统会逐渐堆积冲突、历史偏见和不可理解的流程。
-
-学习必须同时具备两种能力：
-
-- **积累**：把可泛化经验提升为不变量、工具和测试；
-- **遗忘**：让特殊情况、过时知识和已无增量价值的 scaffolding 退出。
+Oversight is neither a headcount nor a checkbox. It is a measurement resource with finite bandwidth, finite precision, and a real risk of degradation.
 
 ---
 
-## 十、九条设计哲学
+## 9. A Seven-Layer Regenerative Agent Engineering Framework
 
-框架需要被压缩成可在日常设计中使用的原则。
+A sustainable agent system can be organized into seven layers. Each layer answers a different set of questions and calls for distinct owners and artifacts.
 
-### 10.1 自动化闭环，而不是自动化动作
+### Layer 1: Value and Accountability
 
-“Agent 能修改文件”不构成自动化能力。一个可部署单元至少应包含：
+**Core questions:**
 
-- 行动；
-- 可追溯反馈；
-- 修正或拒绝；
-- 停止条件；
-- 恢复路径；
-- 责任归属。
+- Why are we doing this?
+- Who benefits, and who carries the risk?
+- Which outcomes cannot be offset by other gains?
+- Who holds final stop authority and accountability?
 
-没有反馈与恢复的自动执行，只是远程副作用生成器。
+**Key artifacts:**
 
-### 10.2 优先提高系统可处理性，再提高模型聪明程度
+- value objectives;
+- risk budgets;
+- unacceptable outcomes;
+- accountable decision owners;
+- the current manual path and its real cost.
 
-如果仓库无法稳定构建、测试高度 flaky、接口语义模糊、环境不可复现，那么更强模型会更快撞上同样的墙。
+Model success rate cannot replace this layer. Automation and the status quo belong on the same ledger: human error, latency, expert attention drain, and single-person knowledge bottlenecks are real risks too.
 
-Google 公开的 CI 数据曾显示，大规模测试体系中 flakiness 会主导大量 Pass→Fail 转换并消耗可观计算资源。这个结果来自特定时期和基础设施，不是 Agent 生产率实验；但对 Agent 的含义更严重：不稳定反馈会驱动自动调试循环朝错误方向振荡。([The State of Continuous Integration Testing @ Google](https://www.aster.or.jp/conference/icst2017/program/jmicco-keynote.pdf))
+### Layer 2: Autonomy Boundaries
 
-### 10.3 使用最小充分 agency
+**Core questions:**
 
-任务形状可枚举时，优先使用确定性流水线。只有在以下条件出现时才增加 agency：
+- Is the action reversible and observable?
+- How large is the blast radius?
+- Does it touch sensitive data, external commitments, or third-party systems?
+- What is the minimum set of permissions required for this task?
 
-- 搜索空间无法预先枚举；
-- 下一步取决于新证据；
-- 多条假设需要动态竞争；
-- 工具选择和计划必须随环境变化。
+**Key artifacts:**
 
-每增加一层 agency，也增加一层状态、终止、审计和失败模式。
+- action classifications;
+- permission policies;
+- data and network boundaries;
+- escalation triggers;
+- revocation and containment mechanisms.
 
-### 10.4 让失败安全，也让失败有信息
+Autonomy levels are not a maturity ladder. A mature system can permanently allow automated merges for documentation fixes while permanently requiring independent human authorization to delete production data.
 
-可回滚不等于高质量失败。如果系统每次失败只恢复旧版本，却没有保留：
+### Layer 3: Task Contracts and Specifications
 
-- 环境；
-- 输入；
-- trace；
-- 假设；
-- 被触发的不变量；
-- 失败分类；
-- 未决风险；
+**Core questions:**
 
-那么组织只避免了损失，没有获得学习。
+- What are the goals, non-goals, and invariants?
+- Which strategies are open to free exploration?
+- Which behaviors are forbidden?
+- What independent evidence is required for completion?
+- When should the agent acknowledge insufficient information and ask for help?
 
-再生式系统追求的是**安全且有信息的失败**。
+**Key artifacts:**
 
-### 10.5 证据异构优于意见冗余
+- task contracts;
+- interface and data contracts;
+- executable invariants;
+- resource budgets;
+- completion evidence and stop conditions.
 
-三个共享相同模型、上下文和提示的 reviewer，可能只是一个检测器的三次采样。
+Good contracts keep strategy open while keeping boundaries explicit: avoid dictating implementation step by step, but define the acceptable search space clearly.
 
-高价值冗余来自不同机制：
+### Layer 4: Execution and Search
 
-- 一个目标测试；
-- 一次新旧版本差分；
-- 一个运行时不变量；
-- 一次人类独立抽样；
-- 一个延迟业务结果。
+**Core questions:**
 
-不要只统计 reviewer 数量，要统计错误相关性。
+- Can a deterministic pipeline complete this task?
+- Which steps genuinely require open-ended agency?
+- Are multiple candidates, parallel subtasks, or multiple agents needed?
+- When does search stop?
 
-### 10.6 小批量是认知与风险的共同边界
+**Key artifacts:**
 
-小 diff 的价值不只是更容易 rollback：
+- minimal agent baselines;
+- deterministic pipelines;
+- candidate generation and selection policies;
+- budget and termination rules;
+- dynamic routing from tasks to execution setups.
 
-- 更容易把结果归因到变化；
-- 更容易获得独立证据；
-- 更少占用 review 工作记忆；
-- 更低的合并冲突；
-- 更小的反馈债务；
-- 更少把局部假设扩散成全局承诺。
+The guiding rule here is **minimal sufficient agency**. Agency is complexity paid to handle search spaces that cannot be enumerated upfront, not a badge of sophistication.
 
-DORA 研究长期把小批量、快速反馈和恢复与高软件交付绩效联系起来。它不证明任何团队都不存在速度与稳定性的权衡，但支持一个稳健方向：通过减小批量和恢复时间，吞吐与稳定性可以共同改善。([DORA metrics](https://dora.dev/guides/dora-metrics/))
+### Layer 5: State and Coordination
 
-### 10.7 权限随可逆性、可观测性与外部性分配
+**Core questions:**
 
-权限不应只随模型能力提高而扩大。更合理的授权函数取决于：
+- Where does ground truth live?
+- Which revision and environment is the agent acting against?
+- Who holds write authority?
+- How do we prevent duplicate side effects after a crash and recovery?
+- How do multiple agents avoid stale state and false consensus?
 
-- 可逆性；
-- 可观测性；
-- blast radius；
-- 数据敏感度；
-- 外部承诺；
-- verifier 独立性；
-- 人类接管能力。
+**Key artifacts:**
 
-模型更强，可以扩大候选生成和只读分析范围；它不自动获得删除数据和公开承诺的权力。
+- single source of truth;
+- revision and environment snapshots;
+- provenance;
+- leases, single-writer locks, and idempotency keys;
+- checkpoints and open risk logs;
+- optimistic concurrency control.
 
-### 10.8 每个知识资产都应有失效条件
+Long-running agents are a distributed systems problem first and a long-context problem second. Being able to resume a chat session is not the same as being able to resume a task safely.
 
-Prompt、skill、memory、grader、workflow 和 reviewer 规则都编码了某个时期对模型与环境的假设。
+### Layer 6: Feedback and Reliability
 
-每个资产至少应回答：
+**Core questions:**
 
-- 解决什么失败模式；
-- 在哪些模型、任务和版本上验证过；
-- 来源和责任人是谁；
-- 什么变化会使它失效；
-- 如何检测它已无价值或开始有害；
-- 如何退出而不破坏系统。
+- What is the fastest reliable feedback signal?
+- What are the verifier's blind spots and error correlations?
+- How does slow feedback from production flow back into the loop?
+- Can failures be detected, contained, and recovered quickly?
 
-没有主动遗忘的学习系统，最终会被自己的历史淹没。
+**Key artifacts:**
 
-### 10.9 责任必须跟随信息权、控制权和撤销权
+- fast inner loops such as compilation, type checks, and targeted tests;
+- independent evidence from differential, property-based, metamorphic, and reference-model checks;
+- canaries, runtime invariants, and automated rollbacks;
+- MTTD, MTTR, silent errors, and severe failure logs;
+- feedback debt and verification load factor.
 
-不能让一个只看到摘要的人为不可逆动作负责，也不能让一个无权停止系统的人承担事故责任。
+The published Amazon S3 ShardStore case shows that lightweight reference models, property-based testing, and model checking can operate as everyday engineering assets rather than one-off projects for formal-methods specialists. It remains a high-investment storage system case that cannot be extrapolated blindly to every application codebase, yet it demonstrates that verification assets can stay active throughout production development. ([ShardStore, SOSP 2021](https://doi.org/10.1145/3477132.3483540))
 
-当责任与控制分离时，组织会出现两种坏结果：
+### Layer 7: Organizational Learning
 
-- 人类形式批准一切，实际忽略一切；
-- 自动化拥有事实权力，责任却在事故后回流给最接近的人。
+**Core questions:**
 
-责任设计是系统架构，不是流程尾部的一行 owner 字段。
+- Which human interventions keep recurring?
+- Which failures should turn into tests, skills, boundaries, or architectural changes?
+- Which knowledge is outdated and should be actively deleted?
+- Does human takeover capability still exist?
+- Is the next similar task genuinely cheaper and safer?
+
+**Key artifacts:**
+
+- incident and near-miss repositories;
+- skills with provenance, versions, and exit conditions;
+- memory promotion and deletion workflows;
+- deep review and drill outcomes;
+- periodic re-evaluation and retirement of automation assets.
+
+A real learning loop does not merely add rules forever. If every exception spawns a permanent rule, the system gradually accumulates contradictions, historical bias, and unreadable procedures.
+
+Learning requires two capabilities together:
+
+- **Accumulation**: elevating generalizable lessons into invariants, tools, and tests;
+- **Forgetting**: retiring special cases, outdated knowledge, and wrapper code that no longer adds incremental value.
 
 ---
 
-## 十一、怎样衡量再生，而不只衡量成功
+## 10. Nine Design Principles
 
-成功率、成本和延迟仍然需要测量，但不足以回答系统是否在长期改善。
+A framework needs to compress into principles usable in day-to-day design.
 
-### 11.1 运行层指标
+### 10.1 Automate Loops, Not Actions
 
-| 维度 | 指标示例 | 它回答什么 |
+"The agent can edit files" is not a deployable automation capability. A deployable unit needs at least:
+
+- an action;
+- traceable feedback;
+- correction or rejection;
+- stop conditions;
+- a recovery path;
+- clear accountability.
+
+Automated execution without feedback and recovery is just a remote side-effect generator.
+
+### 10.2 Improve System Tractability Before Waiting for Smarter Models
+
+If a repository cannot build reliably, tests are heavily flaky, interface semantics are ambiguous, and environments cannot be reproduced, a stronger model will simply hit the same wall faster.
+
+Public CI data from Google has shown that in large-scale test suites, flakiness can dominate Pass→Fail transitions and consume substantial compute. Those measurements come from a specific era and infrastructure rather than an agent productivity study, yet the implication for agents is even sharper: noisy feedback drives automated debugging loops to oscillate in the wrong direction. ([The State of Continuous Integration Testing @ Google](https://www.aster.or.jp/conference/icst2017/program/jmicco-keynote.pdf))
+
+### 10.3 Use Minimal Sufficient Agency
+
+When the shape of a task can be enumerated, prefer a deterministic pipeline. Add agency only when:
+
+- the search space cannot be enumerated in advance;
+- the next step depends on newly gathered evidence;
+- multiple hypotheses need to compete dynamically;
+- tool selection and planning must adapt to the environment.
+
+Every added layer of agency brings another layer of state, termination logic, auditing, and failure modes.
+
+### 10.4 Make Failures Safe and Informative
+
+Being able to roll back is not the same as failing well. If the system restores the previous version on failure without preserving:
+
+- the environment;
+- the inputs;
+- the trace;
+- the hypotheses;
+- the invariant that tripped;
+- the failure category;
+- the unresolved risks;
+
+then the organization avoided a loss without gaining any learning.
+
+A regenerative system aims for **safe and informative failures**.
+
+### 10.5 Heterogeneous Evidence Beats Redundant Opinions
+
+Three reviewers sharing the same model, context, and prompt may just be three samples from a single detector.
+
+High-value redundancy comes from distinct mechanisms:
+
+- a targeted test;
+- a differential check between old and new versions;
+- a runtime invariant;
+- an independent human sample;
+- a delayed business outcome.
+
+Do not count only the number of reviewers; measure their error correlation.
+
+### 10.6 Small Batches Bound Both Cognition and Risk
+
+The value of small diffs goes well beyond easier rollbacks:
+
+- outcomes are easier to attribute to specific changes;
+- independent evidence is easier to collect;
+- review demands less working memory;
+- merge conflicts occur less often;
+- feedback debt stays smaller;
+- local assumptions are less likely to harden into global commitments.
+
+DORA research has long associated small batch sizes, fast feedback, and fast recovery with high software delivery performance. It does not prove that no team ever faces speed-versus-stability trade-offs, yet it backs a solid direction: reducing batch size and recovery time can improve throughput and stability together. ([DORA metrics](https://dora.dev/guides/dora-metrics/))
+
+### 10.7 Allocate Permissions by Reversibility, Observability, and Externalities
+
+Permissions should not expand simply because model capability improves. A sounder authorization function depends on:
+
+- reversibility;
+- observability;
+- blast radius;
+- data sensitivity;
+- external commitments;
+- verifier independence;
+- human takeover capability.
+
+A stronger model can expand candidate generation and read-only analysis; it does not automatically earn the power to delete data or issue public commitments.
+
+### 10.8 Every Knowledge Asset Needs an Expiration Condition
+
+Prompts, skills, memories, graders, workflows, and reviewer rules all encode assumptions from a particular period about models and environments.
+
+Every asset should answer at least:
+
+- what failure mode it addresses;
+- which models, tasks, and versions it was verified on;
+- who created and owns it;
+- what change would invalidate it;
+- how to detect when it no longer helps or starts causing harm;
+- how to retire it without breaking the system.
+
+A learning system without active forgetting eventually drowns in its own history.
+
+### 10.9 Accountability Must Follow Visibility, Control, and Revocation Power
+
+Someone who sees only a summary cannot be held responsible for an irreversible action, and someone who has no authority to halt a system cannot be blamed for an incident.
+
+When accountability separates from control, two bad outcomes follow:
+
+- humans rubber-stamp everything on paper while ignoring everything in practice;
+- automation exercises de facto power, while blame flows back to the nearest human after an incident.
+
+Accountability design is system architecture, not an owner field tacked onto the end of a workflow.
+
+---
+
+## 11. Measuring Regeneration, Not Just Task Success
+
+Success rate, cost, and latency still matter, yet they cannot tell whether the system is getting better over the long run.
+
+### 11.1 Operational Metrics
+
+| Dimension | Example Metrics | What It Answers |
 |---|---|---|
-| 动作压力 | 候选到达率 \(\lambda\)、并发分支数 | 系统产生变化有多快 |
-| 验证能力 | 验证服务率 \(\mu_v\)、负载率 \(\rho_v\) | 反馈是否跟得上生成 |
-| 反馈债务 | \(\lambda T_f\)、队列年龄、未验证 WIP | 在知道方向前走了多远 |
-| 反馈可信度 | flake rate、verifier 分歧、错误相关性 | 自动闭环是否会被错误信号驱动 |
-| 错误逃逸 | 静默错误、严重失败、生产回滚 | 有多少错误穿过了证据链 |
-| 恢复能力 | MTTD、MTTR、rollback 演练成功率 | 失败是否被快速限制 |
-| 人类负担 | 主动分钟数、深审时间、介入原因 | 是否真的节省稀缺注意力 |
-| 监督质量 | not-useful rate、抽样审计漏报、接管成功率 | 人类环节是否仍然有效 |
+| Action pressure | Candidate arrival rate \(\lambda\), concurrent branches | How fast the system generates changes |
+| Verification capacity | Verification service rate \(\mu_v\), load factor \(\rho_v\) | Whether feedback keeps up with generation |
+| Feedback debt | \(\lambda T_f\), queue age, unverified WIP | How far the system moves before learning if the direction is right |
+| Feedback reliability | Flake rate, verifier disagreement, error correlation | Whether automated loops are steered by faulty signals |
+| Error escape | Silent errors, severe failures, production rollbacks | How many defects pass through the evidence chain |
+| Recovery capacity | MTTD, MTTR, rollback drill success rate | Whether failures are contained quickly |
+| Human load | Active minutes, deep-review time, intervention reasons | Whether scarce attention is actually being saved |
+| Oversight quality | Not-useful rate, audit miss rate, takeover success rate | Whether the human link remains effective |
 
-这些指标必须按任务类型、风险和版本分层。一个全局平均值会把“自动修复格式问题很成功”与“偶尔误改生产配置”混在一起。
+These metrics must be stratified by task type, risk tier, and version. A single global average blends "auto-fixing formatting worked great" with "occasionally misconfigured production."
 
-### 11.2 验证资本指标
+### 11.2 Verification Capital Metrics
 
-可以观察：
+Useful indicators include:
 
-- 有独立可执行 oracle 的需求比例；
-- 每次任务新增的有效回归检查；
-- oracle 对历史缺陷与变异体的检出能力；
-- 实现与 verifier 的机制独立程度；
-- 新旧版本差分覆盖；
-- 事故转化为系统性检查的比例；
-- 同类任务再次发生时，证据准备成本是否下降。
+- share of requirements backed by an independent executable oracle;
+- effective regression checks added per task;
+- oracle detection rate against historical bugs and mutants;
+- degree of mechanism independence between implementation and verifier;
+- coverage of differential checks between old and new versions;
+- share of incidents converted into systemic checks;
+- whether evidence-preparation cost drops when a similar task recurs.
 
-“测试数量增加”不是验证资本增加。大量从实现直接翻译而来的测试，可能只提高代码覆盖而不提高错误检出。
+A growing test count does not equal growing verification capital. Large numbers of tests translated directly from the implementation can raise code coverage without improving defect detection.
 
-### 11.3 人类能力资本指标
+### 11.3 Human Capability Capital Metrics
 
-这类指标比较少见，但可以被操作化：
+These metrics are less common, yet still practical to operationalize:
 
-- 无 Agent 故障演练成功率；
-- 关键模块拥有有效人类 owner 的比例；
-- 人类独立诊断与最终根因的一致度；
-- 新型异常从发现到形成正确心智模型的时间；
-- 抽样深审发现静默问题的能力；
-- 人类能否解释关键不变量及其来源；
-- 接管时是否需要先向失效的 Agent 询问系统如何工作。
+- agent-free fault-drill success rate;
+- share of critical modules with an active human owner;
+- agreement between independent human diagnosis and final root cause;
+- time from spotting a novel anomaly to forming an accurate mental model;
+- rate at which sampled deep reviews uncover silent defects;
+- whether humans can explain key invariants and their origins;
+- whether taking over requires first asking the failed agent how the system works.
 
-最后一项听起来讽刺，却是一个真实风险：自动化可能成为系统唯一的解释接口。
+That last item sounds ironic, yet it is a real risk: automation can become the sole explanation interface for the system.
 
-### 11.4 架构选择权指标
+### 11.4 Architectural Optionality Metrics
 
-可以跟踪：
+Teams can track:
 
-- 可替换接口和模块边界覆盖；
-- 依赖与模型供应商集中度；
-- 数据与协议迁移的退出成本；
-- 公开承诺与内部实现的耦合程度；
-- 决策记录是否包含前提、替代方案和退出条件；
-- 重大变更能否分阶段暂停；
-- 回滚是否只恢复代码，还是也恢复数据、流量和语义。
+- coverage of replaceable interfaces and clean module boundaries;
+- concentration of dependencies and model providers;
+- exit costs for data and protocol migrations;
+- degree of coupling between public commitments and internal implementations;
+- whether decision records include premises, alternatives, and exit conditions;
+- whether major changes can be paused between stages;
+- whether rollback restores only code, or also data, traffic, and semantics.
 
-### 11.5 一个最重要的纵向问题
+### 11.5 The Most Important Longitudinal Question
 
-对同一类任务，持续观察：
+For any recurring class of tasks, keep asking:
 
-> 完成第 \(n+1\) 次任务时，所需人类注意力和证据成本是否低于第 \(n\) 次，同时静默错误与共同故障风险没有上升？
+> When completing task \(n+1\), are the required human attention and evidence cost lower than on task \(n\), without raising silent errors or common-mode failure risk?
 
-如果答案长期为否，所谓“学习闭环”可能只是在收集日志和堆叠规则。
-
----
-
-## 十二、哪些已经做得好，哪些仍需持续迭代
-
-对 Agent 能力最有用的描述不是“会”或“不会”，而是成熟度与条件。
-
-### 12.1 已经相对成熟的方向
-
-在环境和验证条件合适时，以下方向已经有很高实用价值：
-
-- 代码与文档检索；
-- 调用点和依赖影响分析；
-- 明确迁移指南下的机械修改；
-- 编译、lint、类型和目标测试驱动的局部修复；
-- 隔离分支中的候选实现；
-- 重复实验、数据整理和证据包生成；
-- 低风险、可回滚的维护任务；
-- 为确定性流水线提供语言理解与代码生成能力；
-- 将高频人工 toil 转化为可审查建议。
-
-共同特征是：
-
-- 目标相对明确；
-- 上下文可以通过工具获得；
-- 反馈快；
-- 错误可丢弃；
-- 结果有独立检查；
-- 影响范围有限。
-
-### 12.2 可以持续快速迭代的方向
-
-以下能力正在改善，但不应被误写成已经解决：
-
-#### 知道何时求助
-
-Agent 需要区分：
-
-- 信息可通过工具获得；
-- 需求真的存在不可消除歧义；
-- 继续探索比提问更便宜；
-- 风险已经超过自主决策阈值。
-
-自报置信度只有在具体任务与风险层上经过校准后才有授权价值。
-
-#### 长期状态与恢复
-
-长时间运行需要：
-
-- 外部化任务状态；
-- revision、环境和目标版本；
-- lease 与所有权；
-- 幂等恢复；
-- 预算跨 session 保持；
-- 未决风险不被乐观摘要丢失。
-
-更长上下文本身不能解决分布式状态一致性。
-
-#### 语义 validation
-
-编译和测试可以覆盖越来越多 verification，但“是否解决了正确问题”仍然困难。可执行规格、差分、参考模型和生产不变量会不断扩大自动化边界，但不能穷尽价值判断。
-
-#### 独立 review
-
-未来需要从“另一个 Agent 看一遍”进化为：
-
-- 不同模型或工具；
-- 不同证据机制；
-- 独立上下文；
-- 隐藏审计样本；
-- 实测错误相关性；
-- 对 reviewer 自身进行校准。
-
-#### Memory 与 skill 治理
-
-难点不只是检索更准，还包括：
-
-- 何时写入；
-- 谁能晋升为组织知识；
-- 冲突如何解决；
-- 来源信任如何传播；
-- 如何删除；
-- 模型和环境变化后如何退役。
-
-#### 从离线分数到生产学习
-
-Benchmark、历史回放、Shadow、Canary 和生产监控回答不同问题。它们应形成证据链，而不是由一个 leaderboard 分数替代全部部署判断。
-
-### 12.3 仍需要更多人类介入的方向
-
-在可预见阶段，以下任务仍需要强人类参与：
-
-- 模糊或冲突的产品目标；
-- 跨团队、跨组织的责任与优先级；
-- 新架构和长期兼容承诺；
-- 安全、隐私、合规和伦理边界；
-- 不可逆或外部影响大的动作；
-- 缺乏独立 oracle 的高价值决策；
-- 反馈延迟很长的社会与业务结果；
-- 超出 runbook 的事故；
-- 修改指标、权限和治理制度本身；
-- 判断哪些工作不应被自动化。
-
-这里“需要人类”不等于人类应逐行完成全部工作。Agent 仍可搜索、模拟、比较和准备证据。不可委托的是最终的规范性判断与责任。
+If the answer stays no over time, the "learning loop" may just be collecting logs and piling up rules.
 
 ---
 
-## 十三、一个可执行的采用顺序
+## 12. What Already Works Well and What Still Needs Iteration
 
-再生式 Agent 工程不要求一次建设完整平台。更务实的顺序是：
+The most useful way to describe agent capability is not "can" or "cannot," but maturity and preconditions.
 
-### 第一步：先画出状态转换，而不是列职位
+### 12.1 Areas That Are Already Relatively Mature
 
-不要问“开发、测试或运维能自动化多少”，而要列出：
+When the environment and verification conditions are in place, the following areas already deliver high practical value:
 
-- Agent 将读取什么；
-- 修改什么；
-- 触发什么外部动作；
-- 最快反馈是什么；
-- 最坏后果是什么；
-- 谁能停止和撤销。
+- code and documentation retrieval;
+- call-site and dependency impact analysis;
+- mechanical edits guided by explicit migration guides;
+- local fixes driven by compilers, linters, type checkers, and targeted tests;
+- candidate implementations on isolated branches;
+- repeated experiments, data organization, and evidence-bundle generation;
+- low-risk, reversible maintenance work;
+- providing language understanding and code generation inside deterministic pipelines;
+- turning high-frequency human toil into reviewable proposals.
 
-自动化边界属于动作，不属于职位名称。
+Their shared traits are:
 
-### 第二步：偿还环境债
+- relatively clear goals;
+- context retrievable through tools;
+- fast feedback;
+- disposable mistakes;
+- independent checks on outputs;
+- bounded impact scope.
 
-优先建设：
+### 12.2 Areas Ready for Rapid Iteration
 
-- 可复现环境；
-- hermetic build；
-- 稳定且分层的测试；
-- flake 检测与隔离；
-- 结构化工具输出；
-- revision 与 provenance；
-- 小批量变更与可靠回滚。
+The following capabilities are improving quickly, yet should not be described as solved problems.
 
-这些投资在模型换代后仍然有效。
+#### Knowing When to Ask for Help
 
-### 第三步：自动化高反馈、低外部性的内环
+An agent needs to distinguish among:
 
-从以下任务开始：
+- information that can be retrieved through tools;
+- genuine, irreducible ambiguity in the requirements;
+- cases where further exploration is cheaper than asking;
+- cases where risk has crossed the autonomous decision threshold.
 
-- 只读分析；
-- 隔离候选；
-- 机械迁移；
-- 目标测试修复；
-- 证据整理；
-- 低风险维护。
+Self-reported confidence has authorization value only after calibration on the specific task class and risk tier.
 
-目标不是展示无人值守，而是建立真实的闭环数据。
+#### Long-Horizon State and Recovery
 
-### 第四步：为验证队列设置背压
+Long-running work requires:
 
-在扩大生成前明确：
+- externalized task state;
+- explicit revision, environment, and goal versions;
+- leases and ownership;
+- idempotent recovery;
+- budgets preserved across sessions;
+- unresolved risks kept intact rather than dropped by optimistic summaries.
 
-- 每个仓库允许多少未验收变更；
-- 哪些候选会被自动拒绝；
-- 哪些任务值得人工深审；
-- 何时停止低价值重试；
-- 队列积压时 Agent 是否应转去改善测试、文档和可观察性。
+Longer context windows alone do not solve distributed state consistency.
 
-Agent 不应只会制造工作，也应能减少系统的未决工作。
+#### Semantic Validation
 
-### 第五步：按任务层分配权限
+Compilers and tests can cover a growing share of verification, yet "did we solve the right problem?" remains hard. Executable specifications, differential checks, reference models, and production invariants will keep widening the automated boundary, without exhausting value judgment.
 
-权限随任务属性变化，而不是随“Agent 产品成熟度”统一升级：
+#### Independent Review
 
-- 可逆且可观测：可进入受控自动执行；
-- 可逆但不可观测：先投资检测；
-- 不可逆但可观测：强证据与独立授权；
-- 不可逆且不可观测：原则上不自主执行。
+Review needs to evolve from "have another agent look it over" toward:
 
-### 第六步：建立人类能力预算
+- different models or tools;
+- different evidence mechanisms;
+- independent context;
+- hidden audit samples;
+- measured error correlation;
+- calibration of the reviewer itself.
 
-明确保留：
+#### Memory and Skill Governance
 
-- 抽样深审时间；
-- on-call 与事故演练；
-- 关键模块人工所有权；
-- 无 Agent 恢复训练；
-- 独立诊断与用户接触。
+The hard part is not only sharper retrieval, but also:
 
-这不是自动化失败，而是对接管能力和边界设计能力的资本维护。
+- when to write;
+- who can promote an item to organizational knowledge;
+- how conflicts are resolved;
+- how source trust propagates;
+- how entries are deleted;
+- how assets are retired when models and environments shift.
 
-### 第七步：审计资本净变化
+#### From Offline Scores to Production Learning
 
-每个周期不仅问：
+Benchmarks, historical replays, shadow runs, canaries, and production monitoring each answer different questions. They should form a chain of evidence rather than letting a single leaderboard score stand in for all deployment judgment.
 
-- 自动完成了多少任务；
-- 节省了多少时间；
+### 12.3 Areas That Still Require Strong Human Involvement
 
-还要问：
+For the foreseeable future, the following areas continue to require strong human participation:
 
-- 新增了哪些可靠 oracle；
-- 哪些重复人工介入已经下降；
-- 哪些 memory、skill 和规则被删除；
-- 人类是否仍能解释与接管系统；
-- 架构选择权是增加还是减少；
-- 下一个模型到来时，哪些投资仍然有效。
+- ambiguous or conflicting product goals;
+- cross-team and cross-organization ownership and priorities;
+- new architectures and long-term compatibility commitments;
+- security, privacy, compliance, and ethical boundaries;
+- irreversible or high-externality actions;
+- high-value decisions lacking an independent oracle;
+- social and business outcomes with long feedback delays;
+- incidents beyond existing runbooks;
+- modifying metrics, permissions, and governance rules themselves;
+- deciding which work should not be automated at all.
 
----
-
-## 十四、这套观点也必须能够被证伪
-
-“重视长期能力”“保持人类判断”“积累组织学习”很容易变成永远正确的口号。为了避免这种结果，再生式工程至少应接受以下反证。
-
-### 14.1 验证资本没有复利
-
-如果团队持续投资差分测试、参考模型、运行时不变量和可靠反馈后，同类任务的人类验收成本、静默错误与恢复时间没有改善，那么“验证资本会降低未来边际成本”的主张失败。
-
-### 14.2 人类能力维护没有实际价值
-
-如果抽样深审、无 Agent 演练、事故轮岗和独立诊断既不改善接管成功率，也不发现自动化系统的新型盲区，那么这些活动只是昂贵仪式，应被削减或重新设计。
-
-### 14.3 异构证据没有降低共同故障
-
-如果差分、不变量、属性检查和人类抽样组成的证据组合，与同质 LLM reviewer 相比没有降低静默错误，那么“机制多样性比 reviewer 数量重要”的主张被削弱。
-
-### 14.4 架构选择权与长期结果无关
-
-如果模块可替换性、分阶段迁移、决策记录和退出机制，与后续变更成本、事故恢复和供应商切换没有关系，那么把选择权作为工程资本缺少实证价值。
-
-### 14.5 自动化收益主要只由模型决定
-
-如果不同组织间的 Agent 收益几乎完全由模型版本解释，而与测试确定性、反馈延迟、回滚能力、任务契约和人类接管能力无关，那么本文过度估计了工程基质。
-
-### 14.6 “再生”指标不能预测未来
-
-最关键的检验是：验证资本、人类能力资本和选择权的代理指标，能否预测未来的交付速度、事故损失和迁移成本。如果不能，它们就不应成为新的管理装饰。
-
-这些检验不要求每个组织得出相同答案。再生式工程不是固定架构，而是一组关于长期能力的可检验假设。
+"Requires humans" here does not mean humans must do every line of work by hand. Agents can still search, simulate, compare, and assemble evidence. What cannot be delegated is final normative judgment and accountability.
 
 ---
 
-## 十五、结论：让每一次自动化都改善下一次变化
+## 13. A Practical Adoption Sequence
 
-AI Agent 对软件开发的推动是真实而深刻的。
+Regenerative agent engineering does not require building an entire platform upfront. A more pragmatic order is:
 
-它降低的不只是编码成本，还降低了搜索、实验、重复执行和知识整理的成本；它让许多过去“不值得做”的验证与维护工作变得可负担；它也迫使仓库、接口、测试和权限系统变得更明确。
+### Step 1: Map State Transitions Instead of Job Titles
 
-但 Agent 也把软件组织变成了一个更高增益的复杂控制系统。
+Do not ask "how much of dev, QA, or ops can we automate?" List instead:
 
-动作更快、分支更多、并发更高之后：
+- what the agent will read;
+- what it will modify;
+- what external actions it will trigger;
+- what the fastest feedback signal is;
+- what the worst consequence is;
+- who can stop and undo it.
 
-- 不可靠反馈会造成更剧烈的振荡；
-- 验证队列会比生成队列更早饱和；
-- 同质模型会把共同盲点伪装成共识；
-- memory 会把瞬时错误制度化；
-- 人类审批会在缺少信息时退化成责任转移；
-- 可回滚代码会掩盖不可逆的语义、承诺和能力流失。
+Automation boundaries belong to actions, not job titles.
 
-因此，未来的软件工程师不会简单地从“写代码”转向“写 prompt”。更准确地说，工程工作的重心会转向设计：
+### Step 2: Pay Down Environment Debt
 
-- 什么目标值得优化；
-- 什么证据足以支持行动；
-- 什么边界必须由系统强制；
-- 什么失败能够被安全吸收；
-- 什么知识值得积累或遗忘；
-- 什么权限和责任不能委托；
-- 如何让人类在自动化之后仍然有能力理解、质疑和接管。
+Invest first in:
 
-再生式软件工程提供的不是一个 Agent 架构，而是一个长期判据：
+- reproducible environments;
+- hermetic builds;
+- stable, tiered test suites;
+- flake detection and quarantine;
+- structured tool outputs;
+- revisions and provenance;
+- small-batch changes and reliable rollbacks.
 
-> **自动化完成之后，系统是否比之前更容易理解、验证、恢复和重新选择？**
+These investments remain valuable even when models change generations.
 
-如果答案是肯定的，Agent 不只完成了一项工作，还增加了组织未来完成工作的能力。
+### Step 3: Automate High-Feedback, Low-Externality Inner Loops
 
-如果答案是否定的，廉价生成可能只是把昂贵问题推迟到了 review、事故、迁移和下一代工程师身上。
+Start with:
 
-最终，最值得追求的不是一个“足够聪明、因此可以被完全信任”的 Agent，也不是一个用无限护栏约束模型的僵硬系统，而是一种能够持续吸收模型进步、限制错误后果、保留人类判断并从每次变化中增长的工程结构。
+- read-only analysis;
+- isolated candidates;
+- mechanical migrations;
+- targeted test fixes;
+- evidence assembly;
+- low-risk maintenance.
 
-一句话概括：
+The goal is not to put unattended autonomy on display, but to build real closed-loop data.
 
-> **不要只让 Agent 更快地改变系统；要让每一次改变，都提高系统安全承受下一次改变的能力。**
+### Step 4: Put Backpressure on the Verification Queue
+
+Before scaling up generation, define:
+
+- how many unaccepted changes each repository permits;
+- which candidates are rejected automatically;
+- which tasks merit deep human review;
+- when to stop low-value retries;
+- whether agents should switch to improving tests, docs, and observability when queues back up.
+
+Agents should not only create work; they should also be able to reduce unresolved work in the system.
+
+### Step 5: Allocate Permissions by Task Tier
+
+Permissions should vary with task properties rather than upgrading uniformly with "agent product maturity":
+
+- reversible and observable: eligible for controlled automated execution;
+- reversible but not observable: invest in detection first;
+- irreversible but observable: require strong evidence and independent authorization;
+- irreversible and not observable: do not execute autonomously as a rule.
+
+### Step 6: Budget for Human Capability
+
+Explicitly reserve time for:
+
+- sampled deep reviews;
+- on-call duties and incident drills;
+- human ownership of critical modules;
+- agent-free recovery training;
+- independent diagnosis and direct user contact.
+
+This is not a failure of automation. It is capital maintenance for takeover capability and boundary design.
+
+### Step 7: Audit Net Capital Changes
+
+Each cycle, ask not only:
+
+- how many tasks were completed automatically;
+- how much time was saved;
+
+but also:
+
+- which reliable oracles were added;
+- which recurring human interventions declined;
+- which memories, skills, and rules were deleted;
+- whether humans can still explain and take over the system;
+- whether architectural optionality grew or shrank;
+- which investments will still hold up when the next model arrives.
 
 ---
 
-## 公开资料与延伸阅读
+## 14. This Framework Must Also Be Falsifiable
 
-以下资料支持文中的不同局部命题。工程博客、预印本、案例研究和同行评审论文回答的问题不同，不应被压成单一“证据等级”。
+"Value long-term capability," "preserve human judgment," and "build organizational learning" can easily turn into unfalsifiable slogans. To avoid that, regenerative engineering should accept at least the following counterevidence.
 
-### Agent 接口、流水线与软件任务
+### 14.1 Verification Capital Fails to Compound
 
-1. **Yang, Jimenez et al., SWE-agent, NeurIPS 2024**：说明 Agent-Computer Interface 的窗口、搜索输出和编辑反馈等设计可以显著影响软件任务表现；报告的 64% 是特定设置中的相对提升。([论文](https://proceedings.neurips.cc/paper_files/paper/2024/file/5a7c947568c1b1328ccc5230172e1e7c-Paper-Conference.pdf))
-2. **Xia et al., Agentless, FSE 2025**：在特定 SWE-bench 设置中展示确定性定位—修复—验证流水线的竞争力；支持把流水线作为强基线，不支持所有任务都不需要 agency。([论文](https://doi.org/10.1145/3715754))
-3. **Brown et al., Large Language Monkeys**：展示有可靠 verifier 与缺乏可靠选择器时，额外采样兑现为最终结果的能力不同；属于预印本。([论文](https://arxiv.org/abs/2407.21787))
+If a team invests steadily in differential tests, reference models, runtime invariants, and reliable feedback, yet human acceptance cost, silent errors, and recovery time on similar tasks do not improve, then the claim that verification capital lowers future marginal cost fails.
 
-### 可执行规格与验证资本
+### 14.2 Human Capability Maintenance Adds No Real Value
 
-4. **Bornholt et al., ShardStore, SOSP 2021**：可执行参考模型、property-based testing 与模型检验在 Amazon S3 存储节点中的生产实践；是高投入系统案例，不能无条件外推。([论文](https://doi.org/10.1145/3477132.3483540))
-5. **Segura et al., A Survey on Metamorphic Testing, TSE 2016**：系统总结 metamorphic testing 如何缓解 oracle problem。([论文](https://doi.org/10.1109/tse.2016.2532875))
-6. **DeepSeek-AI, DeepSeek-R1, Nature 2025**：讨论规则化奖励与神经奖励模型的 reward hacking 风险，支持可靠 verifier 对搜索和学习的重要性。([论文](https://www.nature.com/articles/s41586-025-09422-z))
+If sampled deep reviews, agent-free drills, incident rotations, and independent diagnoses neither improve takeover success rates nor uncover novel blind spots in the automated system, then those activities are expensive rituals and should be cut or redesigned.
 
-### 反馈、审查与人因
+### 14.3 Heterogeneous Evidence Does Not Reduce Common-Mode Failures
 
-7. **Micco, The State of Continuous Integration Testing @ Google, ICST 2017 keynote**：大规模 CI 中 flakiness、重跑和 Pass→Fail 信号的数据；不能直接当作 Agent 效果估计。([演讲材料](https://www.aster.or.jp/conference/icst2017/program/jmicco-keynote.pdf))
-8. **Sadowski et al., Tricorder, ICSE 2015 / CACM 2018**：Google 静态分析平台对 code review 提示可用性与误报的工程标准；10% 不是通用 Agent 阈值。([ICSE](https://doi.org/10.1109/icse.2015.76), [CACM](https://doi.org/10.1145/3188720))
-9. **Bainbridge, Ironies of Automation, Automatica 1983**：自动化监控、技能退化和异常接管的经典人因分析。([论文](https://doi.org/10.1016/0005-1098%2883%2990046-8))
-10. **Parasuraman & Riley, Humans and Automation, Human Factors 1997**：讨论 automation use、misuse、disuse 与 abuse。([论文](https://doi.org/10.1518/001872097778543886))
+If an evidence mix of differential checks, invariants, property checks, and human sampling fails to lower silent error rates compared with homogeneous LLM reviewers, then the claim that mechanism diversity beats reviewer headcount is weakened.
 
-### 安全、Memory 与治理
+### 14.4 Architectural Optionality Does Not Correlate with Long-Term Outcomes
 
-11. **Greshake et al., Indirect Prompt Injection**：展示外部数据中的指令如何影响集成 LLM 应用。([论文](https://arxiv.org/abs/2302.12173))
-12. **Chen et al., AgentPoison, NeurIPS 2024**：针对长期 memory/RAG 的定向污染研究；攻击设置不代表所有生产实现的实际发生率。([论文](https://proceedings.neurips.cc/paper_files/paper/2024/hash/eb113910e9c3f6242541c1652e30dfd6-Abstract-Conference.html))
-13. **NIST Generative AI Profile**：覆盖 prompt injection、data poisoning、持续监控与事件响应的风险管理框架。([NIST AI 600-1](https://doi.org/10.6028/NIST.AI.600-1))
-14. **Saltzer & Schroeder, The Protection of Information in Computer Systems**：least privilege、fail-safe defaults、separation of privilege 与 economy of mechanism 的经典来源。([论文](https://web.mit.edu/Saltzer/www/publications/protection/))
+If replaceable modules, staged migrations, decision records, and exit paths show no relationship to future change costs, incident recovery, or vendor switching, then treating optionality as engineering capital lacks empirical support.
 
-### 交付系统与组织生产率
+### 14.5 Automation Gains Are Driven Almost Entirely by the Model
 
-15. **DORA software delivery performance metrics**：将吞吐与不稳定性共同纳入软件交付绩效，强调小批量、反馈和恢复。([资料](https://dora.dev/guides/dora-metrics/))
-16. **Brynjolfsson, Rock & Syverson, The Productivity J-Curve, AEJ: Macroeconomics 2021**：通用技术需要流程、组织和人力等互补无形资本；它提供机制框架，不保证任何 Agent 投资未来必然转正。([论文](https://doi.org/10.1257/mac.20180386))
-17. **METR, Early-2025 experienced open-source developer RCT 与 2026 update**：展示 benchmark 能力、主观体验和端到端生产率可能不一致；早期 19% slowdown 已被发布者标记为过时，后续点估计转正但不确定性和选择偏差仍然很大。([2025 研究](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/), [2026 更新](https://metr.org/blog/2026-02-24-uplift-update/))
+If differences in agent gains across organizations are explained almost entirely by model version, with little relation to test determinism, feedback latency, rollback capability, task contracts, or human takeover capability, then this post has overestimated the engineering foundation.
+
+### 14.6 Regenerative Metrics Fail to Predict Future Outcomes
+
+The most important test is whether proxy metrics for verification capital, human capability capital, and optionality predict future delivery speed, incident losses, and migration costs. If they do not, they should not become another layer of management decoration.
+
+These tests do not require every organization to reach the same answer. Regenerative engineering is not a fixed architecture; it is a set of testable hypotheses about long-term capability.
+
+---
+
+## 15. Conclusion: Make Every Automation Improve the Next Change
+
+The push that AI agents give software development is real and deep.
+
+They lower not only the cost of writing code, but also the cost of searching, experimenting, repeating runs, and organizing knowledge. They make many verification and maintenance tasks affordable that used to be skipped as "not worth the effort." They also push repositories, interfaces, tests, and permission systems to become much more explicit.
+
+At the same time, agents turn software organizations into higher-gain complex control systems.
+
+Once actions are faster, branches are more numerous, and concurrency is higher:
+
+- unreliable feedback causes sharper oscillation;
+- verification queues saturate before generation queues;
+- homogeneous models disguise shared blind spots as consensus;
+- memory institutionalizes transient mistakes;
+- human approval without information degrades into blame shifting;
+- revertible code hides irreversible losses in semantics, commitments, and human skill.
+
+Future software engineers will therefore not simply move from "writing code" to "writing prompts." More accurately, the center of gravity of engineering work shifts toward designing:
+
+- which goals are worth optimizing;
+- what evidence is strong enough to justify action;
+- which boundaries must be enforced by the system;
+- which failures can be absorbed safely;
+- what knowledge is worth accumulating or forgetting;
+- which permissions and responsibilities cannot be delegated;
+- how humans retain the ability to understand, question, and take over after automation.
+
+Regenerative software engineering offers not an agent architecture, but a long-term criterion:
+
+> **After automation finishes, is the system easier to understand, verify, recover, and re-choose than it was before?**
+
+If the answer is yes, the agent did more than complete a piece of work; it increased the organization's ability to do future work.
+
+If the answer is no, cheap generation may simply be deferring expensive problems onto reviews, incidents, migrations, and the next generation of engineers.
+
+In the end, the best target is neither an agent "smart enough to be trusted completely" nor a rigid system wrapped in endless guardrails, but an engineering structure that continuously absorbs model progress, bounds the cost of mistakes, preserves human judgment, and grows stronger with every change.
+
+In one sentence:
+
+> **Do not only let agents change the system faster; make every change increase the system's ability to absorb the next change safely.**
+
+---
+
+## Public References and Further Reading
+
+The references below support different local claims in this post. Engineering blogs, preprints, case studies, and peer-reviewed papers answer different questions and should not be flattened into a single tier of evidence.
+
+### Agent Interfaces, Pipelines, and Software Tasks
+
+1. **Yang, Jimenez et al., SWE-agent, NeurIPS 2024**: shows that Agent-Computer Interface design choices such as viewing windows, search output limits, and immediate edit feedback strongly affect software task performance; the reported 64% is a relative gain in a specific setup. ([Paper](https://proceedings.neurips.cc/paper_files/paper/2024/file/5a7c947568c1b1328ccc5230172e1e7c-Paper-Conference.pdf))
+2. **Xia et al., Agentless, FSE 2025**: demonstrates the competitiveness of a deterministic localize-repair-validate pipeline in a specific SWE-bench setup; supports using pipelines as strong baselines, not claiming that no task needs agency. ([Paper](https://doi.org/10.1145/3715754))
+3. **Brown et al., Large Language Monkeys**: shows that extra sampling converts into final accuracy differently depending on whether a reliable verifier or selector exists; preprint. ([Paper](https://arxiv.org/abs/2407.21787))
+
+### Executable Specifications and Verification Capital
+
+4. **Bornholt et al., ShardStore, SOSP 2021**: production use of lightweight executable reference models, property-based testing, and model checking in Amazon S3 storage nodes; a high-investment system case that cannot be extrapolated unconditionally. ([Paper](https://doi.org/10.1145/3477132.3483540))
+5. **Segura et al., A Survey on Metamorphic Testing, TSE 2016**: systematic survey of how metamorphic testing mitigates the oracle problem. ([Paper](https://doi.org/10.1109/tse.2016.2532875))
+6. **DeepSeek-AI, DeepSeek-R1, Nature 2025**: discusses rule-based rewards versus reward hacking risks in neural reward models, supporting the importance of reliable verifiers for search and learning. ([Paper](https://www.nature.com/articles/s41586-025-09422-z))
+
+### Feedback, Review, and Human Factors
+
+7. **Micco, The State of Continuous Integration Testing @ Google, ICST 2017 keynote**: data on flakiness, reruns, and Pass→Fail signals in large-scale CI; cannot be treated directly as an agent impact estimate. ([Slides](https://www.aster.or.jp/conference/icst2017/program/jmicco-keynote.pdf))
+8. **Sadowski et al., Tricorder, ICSE 2015 / CACM 2018**: engineering standards for code-review prompt usefulness and false positives on Google's static analysis platform; 10% is not a universal agent threshold. ([ICSE](https://doi.org/10.1109/icse.2015.76), [CACM](https://doi.org/10.1145/3188720))
+9. **Bainbridge, Ironies of Automation, Automatica 1983**: classic human-factors analysis of automated monitoring, skill degradation, and abnormal takeover. ([Paper](https://doi.org/10.1016/0005-1098%2883%2990046-8))
+10. **Parasuraman & Riley, Humans and Automation, Human Factors 1997**: examines automation use, misuse, disuse, and abuse. ([Paper](https://doi.org/10.1518/001872097778543886))
+
+### Security, Memory, and Governance
+
+11. **Greshake et al., Indirect Prompt Injection**: shows how instructions embedded in external data can steer integrated LLM applications. ([Paper](https://arxiv.org/abs/2302.12173))
+12. **Chen et al., AgentPoison, NeurIPS 2024**: targeted poisoning research against long-term memory/RAG; attack setups do not represent actual incidence rates across all production deployments. ([Paper](https://proceedings.neurips.cc/paper_files/paper/2024/hash/eb113910e9c3f6242541c1652e30dfd6-Abstract-Conference.html))
+13. **NIST Generative AI Profile**: risk management framework covering prompt injection, data poisoning, continuous monitoring, and incident response. ([NIST AI 600-1](https://doi.org/10.6028/NIST.AI.600-1))
+14. **Saltzer & Schroeder, The Protection of Information in Computer Systems**: classic source for least privilege, fail-safe defaults, separation of privilege, and economy of mechanism. ([Paper](https://web.mit.edu/Saltzer/www/publications/protection/))
+
+### Delivery Systems and Organizational Productivity
+
+15. **DORA software delivery performance metrics**: evaluates software delivery performance across both throughput and instability, emphasizing small batches, fast feedback, and recovery. ([Guide](https://dora.dev/guides/dora-metrics/))
+16. **Brynjolfsson, Rock & Syverson, The Productivity J-Curve, AEJ: Macroeconomics 2021**: general-purpose technologies require complementary intangible capital in processes, organizations, and human skills; provides a mechanism framework rather than a guarantee that every agent investment turns positive. ([Paper](https://doi.org/10.1257/mac.20180386))
+17. **METR, Early-2025 experienced open-source developer RCT and 2026 update**: shows that benchmark capability, perceived productivity, and end-to-end productivity can diverge; the earlier 19% slowdown has been marked outdated by the authors, and later point estimates turned positive, though uncertainty and selection bias remain substantial. ([2025 Study](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/), [2026 Update](https://metr.org/blog/2026-02-24-uplift-update/))
