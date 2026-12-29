@@ -226,6 +226,7 @@ exclude:
   - tools
   - README.md
   - LICENSE
+  - LICENSE.chirpy-starter
   - purgecss.js
   - "*.config.js"
   - "package*.json"
